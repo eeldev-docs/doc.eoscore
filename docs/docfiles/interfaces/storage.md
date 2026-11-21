@@ -29,6 +29,8 @@ Both encrypt files with the **Encryption Key** of your configuration, see [Proje
 
 Files are uploaded in the Developer Portal under **Game Services > Title Storage**, with tags used by QueryFileList.
 
+In C++, the Online Subsystem [Title File](./title-file.md) interface reads the same files.
+
 ## Player Data Storage
 See the step by step [SaveGames example](../examples/savegames/creating_savegame.md).
 

@@ -7,6 +7,7 @@ sidebar_position: 4
 The Ecom interface handles offers, purchases and entitlements for games sold on the Epic Games Store. It needs an **Epic Account** login (Auth interface), not only a Connect login.
 
 - [EOS Ecom documentation](https://dev.epicgames.com/docs/epic-games-store/services/ecom/ecom-overview)
+- In C++, the Online Subsystem [Entitlements](./entitlements.md) interface queries entitlements with Ecom.
 
 ## Common Nodes
 

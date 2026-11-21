@@ -27,7 +27,7 @@ public class MyProject : ModuleRules
 We’re going to setup a basic test function that will attempt to Login using the EOS Connect Interface with a DeviceId. A DeviceId has to be created once per device before it can be used to login, so the example first calls **EOS_Connect_CreateDeviceId** and then logs in. If the DeviceId already exists, CreateDeviceId returns `EOS_DuplicateNotAllowed`, which is fine.
 
 :::note
-All EOSCore callbacks are executed on the game thread from the EOS tick. If the plugin is not initialized (no EOS platform), the callback is called right away with `EOS_NotConfigured`.
+All EOSCore callbacks are executed on the game thread from the EOS tick. If the plugin is not initialized (no EOS platform), the callback is called right away with `EOS_NotConfigured`. When the EOS SDK retries an operation it first reports `EOS_OperationWillRetry`. EOSCore ignores that result, so each callback and async node fires once, with the final result.
 :::
 
 Here is an example of the Header and Source files:

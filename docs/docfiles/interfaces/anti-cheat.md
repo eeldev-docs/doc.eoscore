@@ -12,6 +12,10 @@ EOS Anti-Cheat protects the game client and lets the server check that clients a
 
 - [EOS Anti-Cheat documentation](https://dev.epicgames.com/docs/game-services/anti-cheat)
 
+:::tip
+For a client-server game you can let EOSCore do all of this for you, see [Easy Anti-Cheat Integration](../multiplayer/easy-anti-cheat.md).
+:::
+
 :::warning
 Anti-Cheat needs an external account. A DeviceId login is not enough, see [DeviceId](../getting_started/auth/auth_deviceid.md).
 :::

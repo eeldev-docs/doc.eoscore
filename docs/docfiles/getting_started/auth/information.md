@@ -19,6 +19,7 @@ The EOS SDK requires you to always login before calling **ANY EOS** functionalit
 
 ## Login Node
 - The login node does not support all Authentication methods, the methods that are supported can be found in the list to the **left in the menu**. (DeviceId, etc.)
+- From C++, call `Login()` on the Online Subsystem identity interface, with the login type as a name or a number, see [Online Subsystem Login (C++)](./oss_login.md).
 
 ## Async Nodes
 ### Logging in with an Epic Account 
