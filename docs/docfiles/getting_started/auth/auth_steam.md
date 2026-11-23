@@ -1,5 +1,7 @@
 # Authentication: Steam App Ticket
 
+For multiplayer between Steam and the Epic Games Store, see [Steam Crossplay](../../multiplayer/steam-crossplay.md).
+
 ## Requirements
 - Your own AppId on Steam
 - Configure your Product to allow Steam as your Identity Provider in the EOS Dev Portal

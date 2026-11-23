@@ -12,6 +12,10 @@ This guide explains how to **properly leave** a multiplayer session in Unreal En
 
 ---
 
+:::note HostMigrationCore
+If your listen server uses [HostMigrationCore](./host-migration.md), use its **Leave Session** node to hand off the match. Keep the lobby available while migration is in progress.
+:::
+
 ## Critical Rule: Always Call `DestroySession`
 
 > **You must *always* call the `DestroySession` node when leaving a session — whether by player choice, or disconnection.**

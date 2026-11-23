@@ -49,6 +49,28 @@ const config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: require.resolve('./sidebars.js'),
+          async sidebarItemsGenerator(args) {
+            const items = await args.defaultSidebarItemsGenerator(args);
+            if (args.item.dirName !== 'docfiles') return items;
+
+            const multiplayer = items.find(
+              (item) => item.type === 'category' && item.label === 'Multiplayer',
+            );
+            if (!multiplayer || multiplayer.type !== 'category') return items;
+
+            const titles = new Map(args.docs.map((doc) => [doc.id, doc.title]));
+            const label = (item) => item.label ?? (item.type === 'doc' ? titles.get(item.id) ?? item.id : '');
+
+            function sortByLabel(children) {
+              children.sort((a, b) => label(a).localeCompare(label(b), 'en'));
+              for (const child of children) {
+                if (child.type === 'category') sortByLabel(child.items);
+              }
+            }
+
+            sortByLabel(multiplayer.items);
+            return items;
+          },
           // Please change this to your repo.
           //editUrl: 'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
         },

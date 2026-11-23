@@ -42,7 +42,7 @@ SessionInterface->CreateSession(0, NAME_GameSession, Settings);
 | `bUsesPresence` | Lobby presence, so friends can join from the EOS overlay |
 | `bAllowInvites` | Invites allowed |
 | `bUseLobbiesVoiceChatIfAvailable` | Creates the lobby RTC voice room. The platform must be created with RTC enabled |
-| `SETTING_HOST_MIGRATION` | Host migration, on by default |
+| `SETTING_HOST_MIGRATION` | EOS lobby ownership transfer, on by default. For listen server migration, see [Host Migration](./host-migration.md) |
 | `SessionIdOverride` (UE 5.1+) | Custom lobby id, 4 to 32 characters |
 
 Settings advertised with `ViaOnlineService` or `ViaOnlineServiceAndPing` become lobby attributes. `MemberSettings` for the local user become member attributes.
