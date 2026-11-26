@@ -74,6 +74,20 @@ const config = {
           // Please change this to your repo.
           //editUrl: 'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
         },
+        blog: {
+          path: 'changelog',
+          routeBasePath: 'changelog',
+          blogTitle: 'EOSCore Changelog',
+          blogDescription: 'Release notes for EOSCore',
+          blogSidebarTitle: 'Recent releases',
+          showReadingTime: false,
+          onUntruncatedBlogPosts: 'ignore',
+          feedOptions: {
+            type: 'rss',
+            title: 'EOSCore Changelog',
+            description: 'Release notes for EOSCore',
+          },
+        },
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
         },

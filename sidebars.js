@@ -58,7 +58,7 @@ const sidebars = {
     {
       type: 'link',
       label: 'Changelog',
-      href: 'https://eeldev.com/?s=eoscore',
+      href: '/changelog',
     },
     {
       type: 'html',
