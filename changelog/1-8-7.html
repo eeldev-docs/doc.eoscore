@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="blog-wrapper blog-post-page plugin-blog plugin-id-default" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">EOSCore 1.8.7 | EOSCore Documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://eoscore.eeldev.com/changelog/1-8-7"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docusaurus_tag" content="default"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docsearch:docusaurus_tag" content="default"><meta data-rh="true" property="og:title" content="EOSCore 1.8.7 | EOSCore Documentation"><meta data-rh="true" name="description" content="General"><meta data-rh="true" property="og:description" content="General"><meta data-rh="true" property="og:type" content="article"><meta data-rh="true" property="article:published_time" content="2021-05-30T11:03:47.000Z"><link data-rh="true" rel="icon" href="/img/eeldev_icon.png"><link data-rh="true" rel="canonical" href="https://eoscore.eeldev.com/changelog/1-8-7"><link data-rh="true" rel="alternate" href="https://eoscore.eeldev.com/changelog/1-8-7" hreflang="en"><link data-rh="true" rel="alternate" href="https://eoscore.eeldev.com/changelog/1-8-7" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://eoscore.eeldev.com/changelog/1-8-7","mainEntityOfPage":"https://eoscore.eeldev.com/changelog/1-8-7","url":"https://eoscore.eeldev.com/changelog/1-8-7","headline":"EOSCore 1.8.7","name":"EOSCore 1.8.7","description":"General","datePublished":"2021-05-30T11:03:47.000Z","author":[],"keywords":[],"isPartOf":{"@type":"Blog","@id":"https://eoscore.eeldev.com/changelog","name":"EOSCore Changelog"}}</script><link rel="alternate" type="application/rss+xml" href="/changelog/rss.xml" title="EOSCore Changelog RSS Feed">
+
+
+
+
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/assets/css/styles.67bf3055.css">
+<script src="/assets/js/runtime~main.fd05b273.js" defer="defer"></script>
+<script src="/assets/js/main.8a8e279b.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"dark"),document.documentElement.setAttribute("data-theme-choice",t||"dark")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand eel-brand" href="/"><span class="eel-logo"><span class="eel-logo__bracket">&lt;</span> eelDev<!-- --> <span class="eel-logo__bracket">/&gt;</span></span><span class="eel-brand__divider" aria-hidden="true"></span><span class="eel-brand__title">Documentation</span></a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://eeldev.com" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Website<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="colorModeToggle_DEke"><button type="button" class="clean-btn eel-mode-toggle" disabled="" aria-label="Switch to dark mode">Dark mode</button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search searchBarContainer_NW3z" dir="ltr"><svg aria-hidden="true" class="searchIcon_T3tP" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M6.02945 10.20327a4.17382 4.17382 0 1 1 4.17382-4.17382 4.15609 4.15609 0 0 1-4.17382 4.17382Zm9.69195 4.2199-4.8225-4.82338A5.88021 5.88021 0 0 0 12.058 6.02856 6.00467 6.00467 0 1 0 9.59979 10.8989l4.82338 4.82338a.89729.89729 0 0 0 1.29912 0 .89749.89749 0 0 0-.00087-1.29909Z"></path></svg><input placeholder="Search" aria-label="Search" class="navbar__search-input searchInput_YFbd" value=""><div class="loadingRing_RJI3 searchBarLoadingRing_YnHq"><div></div><div></div><div></div><div></div></div></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="container margin-vert--lg"><div class="row"><aside class="col col--3"><nav class="sidebar_re4s thin-scrollbar" aria-label="Blog recent posts navigation"><div class="sidebarItemTitle_pO2u margin-bottom--md">Recent releases</div><div role="group"><h3 class="yearGroupHeading_rMGB">2026</h3><ul class="sidebarItemList_Yudw clean-list"><li class="sidebarItem__DBe"><a class="sidebarItemLink_mo7H" href="/changelog/2-2-0">EOSCore 2.2.0</a></li><li class="sidebarItem__DBe"><a class="sidebarItemLink_mo7H" href="/changelog/2-1-0">EOSCore 2.1.0</a></li><li class="sidebarItem__DBe"><a class="sidebarItemLink_mo7H" href="/changelog/2-0-0">EOSCore 2.0.0</a></li><li class="sidebarItem__DBe"><a class="sidebarItemLink_mo7H" href="/changelog/1-9-8-8">EOSCore 1.9.8.8</a></li><li class="sidebarItem__DBe"><a class="sidebarItemLink_mo7H" href="/changelog/1-9-8-7">EOSCore 1.9.8.7</a></li></ul></div></nav></aside><main class="col col--7"><article class=""><header><h1 class="title_f1Hy">EOSCore 1.8.7</h1><div class="container_mt6G margin-vert--md"><time datetime="2021-05-30T11:03:47.000Z">May 30, 2021</time></div></header><div id="__blog-post-container" class="markdown"><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="general"><strong>General</strong><a href="#general" class="hash-link" aria-label="Direct link to general" title="Direct link to general" translate="no">​</a></h2>
+<ul>
+<li class="">Updated EOS SDK to 1.12.0</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ecom"><strong>ECOM</strong><a href="#ecom" class="hash-link" aria-label="Direct link to ecom" title="Direct link to ecom" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>EcomCatalogItemId</strong> data type changed to FString</li>
+<li class="">Added a == identitcal utlity function for <strong>EcomCatalogItemId</strong></li>
+</ul>
+<p><img decoding="async" loading="lazy" src="/assets/images/01-1-de56297d4a33f43f6c64150c4ff1db2d.png" width="1323" height="501" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" src="/assets/images/02-2-5e20619fa85acc77c9d5ac5e7cbf731a.png" width="678" height="328" class="img_ev3q"></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="sessions"><strong>Sessions</strong><a href="#sessions" class="hash-link" aria-label="Direct link to sessions" title="Direct link to sessions" translate="no">​</a></h2>
+<ul>
+<li class="">Added “Update EOS Session” async function to update your current game sessions settings</li>
+</ul>
+<p><img decoding="async" loading="lazy" src="/assets/images/03-3-19079fac0a96d124a7d07d734bb3f099.png" width="1047" height="466" class="img_ev3q"></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="eos-sdk-1120"><strong>EOS SDK 1.12.0</strong><a href="#eos-sdk-1120" class="hash-link" aria-label="Direct link to eos-sdk-1120" title="Direct link to eos-sdk-1120" translate="no">​</a></h2>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="new-features"><strong>New Features:</strong><a href="#new-features" class="hash-link" aria-label="Direct link to new-features" title="Direct link to new-features" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>Anti-Cheat (Preview Service):</strong> The initial release of Easy Anti-Cheat as part of Epic Online Services gives you tools to address cheating in online multiplayer games. See documentation for details.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="achievements"><strong>Achievements</strong><a href="#achievements" class="hash-link" aria-label="Direct link to achievements" title="Direct link to achievements" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>Bug Fix:<strong>Fixed notification not showing in Achievements sample when unlocking hidden achievements</strong>.</strong></li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="authentication"><strong>Authentication</strong><a href="#authentication" class="hash-link" aria-label="Direct link to authentication" title="Direct link to authentication" translate="no">​</a></h4>
+<ul>
+<li class="">Changed logging level from Warning to Verbose when <strong>EOS_Auth_Login</strong>is used with <strong>EOS_LCT_PersistentAuth</strong>and no existing local credentials are reported.</li>
+<li class="">**Bug Fix:**Fixed consent required flow on desktop with <strong>EOS_Auth_Login</strong>for External Auth by launching the Account Portal to allow consent to be given.</li>
+<li class=""><strong>Bug Fix:</strong> The SDK will now internally handle <strong>EOS_Auth_ScopeConsentRequired</strong>by returning from <strong>EOS_Auth_Login</strong>a <strong>EOS_Auth_PinGrantCode</strong> with the <strong>PinGrantInfo</strong> set on the <strong>EOS_Auth_LoginCallbackInfo</strong> struct. The application is responsible for displaying the URL/Code in that callback while the SDK polls for a successful result.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="c-sdk"><strong>C# SDK</strong><a href="#c-sdk" class="hash-link" aria-label="Direct link to c-sdk" title="Direct link to c-sdk" translate="no">​</a></h4>
+<ul>
+<li class="">**New:**Added dynamic bindings to the wrapper. See C# documentation for usage and more information.</li>
+<li class="">Helper.IsOperationComplete removed in favor of Common.IsOperationComplete. Helper.ToHexString removed in favor of Common.ToString.</li>
+<li class="">ToString functions have been simplified where possible. ContinuanceToken, EpicAccountId, and ProductUserId now have parameterless ToString overrides.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="connect"><strong>Connect</strong><a href="#connect" class="hash-link" aria-label="Direct link to connect" title="Direct link to connect" translate="no">​</a></h4>
+<ul>
+<li class="">**New:**Added itch.io as a supported user authentication provider.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="core"><strong>Core</strong><a href="#core" class="hash-link" aria-label="Direct link to core" title="Direct link to core" translate="no">​</a></h4>
+<ul>
+<li class="">Added more wording for clarity about how the different account IsValid and FromString functions should be used.</li>
+</ul>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="json"><strong>JSON</strong><a href="#json" class="hash-link" aria-label="Direct link to json" title="Direct link to json" translate="no">​</a></h5>
+<ul>
+<li class="">**Bug Fix:**Fixed some rare cases where certain characters would not be properly escaped for JSON.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="ecommerce"><strong>ECommerce</strong><a href="#ecommerce" class="hash-link" aria-label="Direct link to ecommerce" title="Direct link to ecommerce" translate="no">​</a></h4>
+<ul>
+<li class="">Each of the EOS_Ecom APIs will now return <strong>EOS_MissingPermissions</strong>instead of <strong>EOS_UnexpectedError</strong>when the game client doesn’t have permission to access the provided override sandbox.</li>
+<li class=""><strong>EOS_Ecom_CatalogOffer</strong>has been updated to support 64-bit prices. Extended the Ecom price types to be 64-bit by deprecating the original 32-bit values in the struct.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="lobbies"><strong>Lobbies</strong><a href="#lobbies" class="hash-link" aria-label="Direct link to lobbies" title="Direct link to lobbies" translate="no">​</a></h4>
+<ul>
+<li class="">Added some error checking to Lobby Interface functions <strong>EOS_LobbySearch_SetParameter</strong>and <strong>EOS_LobbySearch_Find</strong>
+<ul>
+<li class="">It not possible to call <strong>EOS_LobbySearch_SetParameter</strong>, <strong>EOS_LobbySearch_SetLobbyId</strong>, or <strong>EOS_LobbySearch_SetTargetUserId</strong>if searching is in progress</li>
+<li class="">It is not possible to call <strong>EOS_LobbySearch_Find</strong>if the search has parameters and a LobbyId or TargetUserId is already set</li>
+</ul>
+</li>
+<li class="">Lobbies now allow configuring host migration on lobby creation.<!-- -->
+<ul>
+<li class="">Defaults to enabled as before</li>
+<li class="">If disabled, the lobby will collapse when the host leaves the lobby</li>
+<li class=""><strong>EOS_Lobby_PromoteMember</strong>still works regardless, but the lobby will still collapse whenever the host leaves without first promoting another member</li>
+</ul>
+</li>
+<li class="">**Bug Fix:**Fixed improper calculation when <strong>EOS_LobbySearch_Find</strong>completes. In some instances the current player count in the search result was incorrect. This value is still only as accurate as of the time of the find call.</li>
+<li class="">**Bug Fix:**Lobby interface makes sure to remove stale invites when <strong>EOS_Lobby_QueryInvites</strong>is called. Previously invites were only ever added, causing invites to linger. Invites can still be stale on the receiving client, and the application must handle “session not found” errors.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="p2p"><strong>P2P</strong><a href="#p2p" class="hash-link" aria-label="Direct link to p2p" title="Direct link to p2p" translate="no">​</a></h4>
+<ul>
+<li class="">Added support for multiple callbacks on the same SocketId in <strong>EOS_P2P_AddNotifyPeerConnectionRequest</strong>and <strong>EOS_P2P_AddNotifyPeerConnectionClosed</strong>.</li>
+<li class="">Improved P2P logging for many error cases.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="reports"><strong>Reports</strong><a href="#reports" class="hash-link" aria-label="Direct link to reports" title="Direct link to reports" translate="no">​</a></h4>
+<ul>
+<li class="">**New:**Added a new <em>Context</em> member for <strong>EOS_Reports_SendPlayerBehaviorReportOptions</strong>, where developer defined data relevant to the report may be passed.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="session-based-matchmaking"><strong>Session Based Matchmaking</strong><a href="#session-based-matchmaking" class="hash-link" aria-label="Direct link to session-based-matchmaking" title="Direct link to session-based-matchmaking" translate="no">​</a></h4>
+<ul>
+<li class="">Added some error checking to Session Interface functions <strong>EOS_SessionSearch_SetParameter</strong>and <strong>EOS_SessionSearch_Find</strong>
+<ul>
+<li class="">It not possible to call <strong>EOS_SessionSearch_SetParameter</strong>, <strong>EOS_SessionSearch_SetSessionId</strong>, or <strong>EOS_SessionSearch_SetTargetUserId</strong>if searching is in progress</li>
+<li class="">It is not possible to call <strong>EOS_SessionSearch_Find</strong>if the search has parameters and a SessionId or TargetUserId is already set</li>
+</ul>
+</li>
+<li class="">**Bug Fix:**Session interface makes sure to remove stale invites when <strong>EOS_Sessions_QueryInvites</strong>is called. Previously invites were only ever added, causing invites to linger. Invites can still be stale on the receiving client, and the application must handle “session not found” errors.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="social-overlay"><strong>Social Overlay</strong><a href="#social-overlay" class="hash-link" aria-label="Direct link to social-overlay" title="Direct link to social-overlay" translate="no">​</a></h4>
+<ul>
+<li class="">**Bug Fix:**Fixed a bug when <strong>EOS_UI_ShowFriends</strong>is called immediately after login which could lead to two instances of the Social Overlay being created, neither with complete information.</li>
+<li class="">**Bug Fix:**The Join button will now disable dynamically in expected ways. These new disable states are:<!-- -->
+<ul>
+<li class="">When the lobby/session is full.</li>
+<li class="">When the session which is in progress while the “Join In Progress” flag is false.</li>
+<li class="">When the lobby/session has permissions are set to Invite Only.</li>
+<li class="">When the lobby’s invites are disabled.</li>
+</ul>
+</li>
+<li class="">**Bug Fix:**Fixed a bug which could lead to the Social Overlay at startup displaying notifications of previously unlocked achievements.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="mobile"><strong>Mobile</strong><a href="#mobile" class="hash-link" aria-label="Direct link to mobile" title="Direct link to mobile" translate="no">​</a></h3>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="android"><strong>Android</strong><a href="#android" class="hash-link" aria-label="Direct link to android" title="Direct link to android" translate="no">​</a></h5>
+<ul>
+<li class="">Add Android 11 (API level 30) support: Manifest has &lt;queries&gt; entry for weblogin</li>
+</ul>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="ios"><strong>iOS</strong><a href="#ios" class="hash-link" aria-label="Direct link to ios" title="Direct link to ios" translate="no">​</a></h5>
+<ul>
+<li class="">**Bug Fix:**Fixed an issue in iOS 11 that was not parsing the auth code properly and failing to login</li>
+<li class="">**Bug Fix:**Fix broken iOS 11 support: weak link against iOS 12+ frameworks</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="programming-upgrade-notes"><strong>PROGRAMMING UPGRADE NOTES</strong><a href="#programming-upgrade-notes" class="hash-link" aria-label="Direct link to programming-upgrade-notes" title="Direct link to programming-upgrade-notes" translate="no">​</a></h2>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="ecommerce-1"><strong>ECommerce</strong><a href="#ecommerce-1" class="hash-link" aria-label="Direct link to ecommerce-1" title="Direct link to ecommerce-1" translate="no">​</a></h4>
+<ul>
+<li class="">For <strong>EOS_Ecom_CatalogOffer</strong>the members <em>OriginalPrice _and _CurrentPrice _were deprecated by changing their names to _OriginalPrice_DEPRECATED _and _CurrentPrice_DEPRECATED</em>. They were replaced with <em>OriginalPrice64 _and _CurrentPrice64</em>.</li>
+</ul>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="android-1"><strong>Android</strong><a href="#android-1" class="hash-link" aria-label="Direct link to android-1" title="Direct link to android-1" translate="no">​</a></h5>
+<ul>
+<li class="">Gradle plugin needs to support new &lt;queries&gt; entry, see table in: \
+<a href="https://developer.android.com/studio/releases/gradle-plugin#4-0-0" target="_blank" rel="noopener noreferrer" class="">https://developer.android.com/studio/releases/gradle-plugin#4-0-0</a></li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="reports-1"><strong>Reports</strong><a href="#reports-1" class="hash-link" aria-label="Direct link to reports-1" title="Direct link to reports-1" translate="no">​</a></h4>
+<ul>
+<li class="">For <strong>EOS_Reports_SendPlayerBehaviorReportOptions</strong>, the member <em>ReportCategory</em> was renamed to <em>Category</em> and the member <em>ReportDescription</em> was renamed to <em>Message</em>.</li>
+</ul></div></article><nav class="pagination-nav docusaurus-mt-lg" aria-label="Blog post page navigation"><a class="pagination-nav__link pagination-nav__link--prev" href="/changelog/1-8-7-1"><div class="pagination-nav__sublabel">Newer post</div><div class="pagination-nav__label">EOSCore 1.8.7.1</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/changelog/1-8-6-4"><div class="pagination-nav__sublabel">Older post</div><div class="pagination-nav__label">EOSCore 1.8.6.4</div></a></nav></main><div class="col col--2"><div class="tableOfContents_bqdL thin-scrollbar"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#general" class="table-of-contents__link toc-highlight"><strong>General</strong></a></li><li><a href="#ecom" class="table-of-contents__link toc-highlight"><strong>ECOM</strong></a></li><li><a href="#sessions" class="table-of-contents__link toc-highlight"><strong>Sessions</strong></a></li><li><a href="#eos-sdk-1120" class="table-of-contents__link toc-highlight"><strong>EOS SDK 1.12.0</strong></a><ul><li><a href="#mobile" class="table-of-contents__link toc-highlight"><strong>Mobile</strong></a></li></ul></li><li><a href="#programming-upgrade-notes" class="table-of-contents__link toc-highlight"><strong>PROGRAMMING UPGRADE NOTES</strong></a></li></ul></div></div></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">eelDev</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://eeldev.com" target="_blank" rel="noopener noreferrer" class="footer__link-item">Website<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.fab.com/listings/8e78818d-4662-4c6d-8ab2-6e22b9d3595e" target="_blank" rel="noopener noreferrer" class="footer__link-item">EOSCore on Fab<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Community</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://discord.gg/3Yu7pEy" target="_blank" rel="noopener noreferrer" class="footer__link-item">Discord<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.youtube.com/channel/UC6Rhr_F5BxwfTtcADVPUNYA" target="_blank" rel="noopener noreferrer" class="footer__link-item">YouTube<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://twitter.com/dryeeldev" target="_blank" rel="noopener noreferrer" class="footer__link-item">Twitter<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 eelDev AB</div></div></div></footer></div>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="blog-wrapper blog-post-page plugin-blog plugin-id-default" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">EOSCore 1.7.5 | EOSCore Documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://eoscore.eeldev.com/changelog/1-7-5"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docusaurus_tag" content="default"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docsearch:docusaurus_tag" content="default"><meta data-rh="true" property="og:title" content="EOSCore 1.7.5 | EOSCore Documentation"><meta data-rh="true" name="description" content="General"><meta data-rh="true" property="og:description" content="General"><meta data-rh="true" property="og:type" content="article"><meta data-rh="true" property="article:published_time" content="2020-09-18T10:47:00.000Z"><link data-rh="true" rel="icon" href="/img/eeldev_icon.png"><link data-rh="true" rel="canonical" href="https://eoscore.eeldev.com/changelog/1-7-5"><link data-rh="true" rel="alternate" href="https://eoscore.eeldev.com/changelog/1-7-5" hreflang="en"><link data-rh="true" rel="alternate" href="https://eoscore.eeldev.com/changelog/1-7-5" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://eoscore.eeldev.com/changelog/1-7-5","mainEntityOfPage":"https://eoscore.eeldev.com/changelog/1-7-5","url":"https://eoscore.eeldev.com/changelog/1-7-5","headline":"EOSCore 1.7.5","name":"EOSCore 1.7.5","description":"General","datePublished":"2020-09-18T10:47:00.000Z","author":[],"keywords":[],"isPartOf":{"@type":"Blog","@id":"https://eoscore.eeldev.com/changelog","name":"EOSCore Changelog"}}</script><link rel="alternate" type="application/rss+xml" href="/changelog/rss.xml" title="EOSCore Changelog RSS Feed">
+
+
+
+
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/assets/css/styles.67bf3055.css">
+<script src="/assets/js/runtime~main.fd05b273.js" defer="defer"></script>
+<script src="/assets/js/main.8a8e279b.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"dark"),document.documentElement.setAttribute("data-theme-choice",t||"dark")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand eel-brand" href="/"><span class="eel-logo"><span class="eel-logo__bracket">&lt;</span> eelDev<!-- --> <span class="eel-logo__bracket">/&gt;</span></span><span class="eel-brand__divider" aria-hidden="true"></span><span class="eel-brand__title">Documentation</span></a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://eeldev.com" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Website<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="colorModeToggle_DEke"><button type="button" class="clean-btn eel-mode-toggle" disabled="" aria-label="Switch to dark mode">Dark mode</button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search searchBarContainer_NW3z" dir="ltr"><svg aria-hidden="true" class="searchIcon_T3tP" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M6.02945 10.20327a4.17382 4.17382 0 1 1 4.17382-4.17382 4.15609 4.15609 0 0 1-4.17382 4.17382Zm9.69195 4.2199-4.8225-4.82338A5.88021 5.88021 0 0 0 12.058 6.02856 6.00467 6.00467 0 1 0 9.59979 10.8989l4.82338 4.82338a.89729.89729 0 0 0 1.29912 0 .89749.89749 0 0 0-.00087-1.29909Z"></path></svg><input placeholder="Search" aria-label="Search" class="navbar__search-input searchInput_YFbd" value=""><div class="loadingRing_RJI3 searchBarLoadingRing_YnHq"><div></div><div></div><div></div><div></div></div></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="container margin-vert--lg"><div class="row"><aside class="col col--3"><nav class="sidebar_re4s thin-scrollbar" aria-label="Blog recent posts navigation"><div class="sidebarItemTitle_pO2u margin-bottom--md">Recent releases</div><div role="group"><h3 class="yearGroupHeading_rMGB">2026</h3><ul class="sidebarItemList_Yudw clean-list"><li class="sidebarItem__DBe"><a class="sidebarItemLink_mo7H" href="/changelog/2-2-0">EOSCore 2.2.0</a></li><li class="sidebarItem__DBe"><a class="sidebarItemLink_mo7H" href="/changelog/2-1-0">EOSCore 2.1.0</a></li><li class="sidebarItem__DBe"><a class="sidebarItemLink_mo7H" href="/changelog/2-0-0">EOSCore 2.0.0</a></li><li class="sidebarItem__DBe"><a class="sidebarItemLink_mo7H" href="/changelog/1-9-8-8">EOSCore 1.9.8.8</a></li><li class="sidebarItem__DBe"><a class="sidebarItemLink_mo7H" href="/changelog/1-9-8-7">EOSCore 1.9.8.7</a></li></ul></div></nav></aside><main class="col col--7"><article class=""><header><h1 class="title_f1Hy">EOSCore 1.7.5</h1><div class="container_mt6G margin-vert--md"><time datetime="2020-09-18T10:47:00.000Z">September 18, 2020</time></div></header><div id="__blog-post-container" class="markdown"><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="general"><strong>General</strong><a href="#general" class="hash-link" aria-label="Direct link to general" title="Direct link to general" translate="no">​</a></h2>
+<ul>
+<li class="">Changed CommandLine argument from <strong>AUTH_ID</strong> to <strong>AUTH_LOGIN</strong> due to Epic Launcher using <strong>AUTH_LOGIN</strong> and not <strong>AUTH_ID</strong></li>
+<li class="">New function: “<strong>Listen for EOS Messages</strong>” this will enable you to get EOS SDK callbacks in blueprints!</li>
+<li class="">Updated to <strong>EOS SDK Version 1.8.0</strong></li>
+</ul>
+<p><img decoding="async" loading="lazy" src="/assets/images/01-bd5618aaa23f8ffa01000b126e7c4eee-c41d4eaae6ef71d97c34e1c187d987c0.png" width="1210" height="717" class="img_ev3q"></p>
+<p>Registering the callback</p>
+<p><img decoding="async" loading="lazy" src="/assets/images/02-378c9a8220aa158d72bbd9349a912e84-5c88616a1ddb79c72d8fbb75b914c45d.png" width="957" height="460" class="img_ev3q"></p>
+<p>Log messages on screen</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="android"><strong>Android</strong><a href="#android" class="hash-link" aria-label="Direct link to android" title="Direct link to android" translate="no">​</a></h2>
+<ul>
+<li class="">Fixed authentication on Android using local device id</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="auth-interface"><strong>Auth</strong> <strong>Interface</strong><a href="#auth-interface" class="hash-link" aria-label="Direct link to auth-interface" title="Direct link to auth-interface" translate="no">​</a></h2>
+<ul>
+<li class="">New function: “Auth Link Account”</li>
+</ul>
+<p><img decoding="async" loading="lazy" src="/assets/images/03-bbe3e9d24520283f902dfb2288dc2187-87667ac71d7a58ccff5a750e14b89c86.png" width="283" height="175" class="img_ev3q"></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="connect-interface"><strong>Connect Interface</strong><a href="#connect-interface" class="hash-link" aria-label="Direct link to connect-interface" title="Direct link to connect-interface" translate="no">​</a></h2>
+<ul>
+<li class="">New function: “<strong>Unlink Account</strong>“</li>
+<li class="">New function: “<strong>Transfer Device Id Account</strong>“</li>
+</ul>
+<p><img decoding="async" loading="lazy" src="/assets/images/04-connect-baad948d4b9eaf839b349d22fa4c79ff.png" width="500" height="328" class="img_ev3q"></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="userinfo-interface"><strong>UserInfo Interface</strong><a href="#userinfo-interface" class="hash-link" aria-label="Direct link to userinfo-interface" title="Direct link to userinfo-interface" translate="no">​</a></h2>
+<ul>
+<li class="">New function: “<strong>Query User Info by External Account</strong>“</li>
+</ul>
+<p><img decoding="async" loading="lazy" src="/assets/images/05-userinfo-2ca03418c2bd36d79de21c1fbb2eeb6b.png" width="522" height="190" class="img_ev3q"></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="eos-sdk-180-changelog"><strong>EOS SDK 1.8.0 Changelog</strong><a href="#eos-sdk-180-changelog" class="hash-link" aria-label="Direct link to eos-sdk-180-changelog" title="Direct link to eos-sdk-180-changelog" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="new-features"><strong>NEW FEATURES</strong><a href="#new-features" class="hash-link" aria-label="Direct link to new-features" title="Direct link to new-features" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Title Storage:</strong> Allows downloading of read-only game data previously uploaded and configured with the Dev Portal. This game data is title-wide and shared in common across all players. See documentation for details.</li>
+<li class=""><strong>Console Account Linking:</strong> All console platforms have a way to associate native tokens and login to Epic Account Services via <strong>EOS_Auth_Login</strong>. See Authentication section below.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="achievements"><strong>Achievements</strong><a href="#achievements" class="hash-link" aria-label="Direct link to achievements" title="Direct link to achievements" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>EOS_Achievements_QueryDefinitionsOptions</strong> deprecated the member variables <em>EpicUserId</em>, <em>HiddenAchievementIds</em> and <em>HiddenAchievementsCount</em>.</li>
+<li class=""><strong>Bug Fix:</strong> Achievement localization logic has been simplified to reduce the likelihood of an empty string. The logic is now simply “if the client receives the requested localization text then return it; otherwise return the default text.”</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="authentication"><strong>Authentication</strong><a href="#authentication" class="hash-link" aria-label="Direct link to authentication" title="Direct link to authentication" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>New:</strong> Added support for external auth using <strong>EOS_Auth_Login</strong> and linking Epic accounts with external accounts on console. When an external account is not linked, <strong>EOS_Auth_LinkAccount</strong> can now be used to continue the login flow and link the accounts.</li>
+<li class=""><strong>New:</strong> Account id length definition for <strong>EOS_EpicAccountId</strong> has been changed to 32 bytes. This data should never be larger than 128 bits, but continue to treat the data type as opaque. It is not guaranteed to be a UUID or any particular structure.</li>
+<li class=""><strong>New:</strong> Add support for returning a Verification URI to <strong>EOS_Auth_Login</strong> callers when the backend returns an <strong>EOS_EResult</strong> equal to <strong>EOS_Auth_AccountFeatureRestricted</strong>.</li>
+<li class=""><strong>New:</strong> Added <strong>EOS_AS_FriendsManagement</strong> to the <strong>EOS_EAuthScopeFlags</strong> enum. This scope is restricted to Epic first party products, and attempting to use it will result in authentication failures.</li>
+<li class=""><strong>New:</strong> Added <strong>EOS_UserInfo_QueryUserInfoByExternalAccount</strong> to support querying for Epic Account user info using external account details.</li>
+<li class="">Removed public define <strong>EOS_CONTINUANCETOKEN_MAX_LENGTH</strong> for <strong>EOS_ContinuanceToken_ToString</strong> and changed this function so that it can be called once with its <em>OutBuffer</em> set to NULL to return the required buffer size.</li>
+<li class=""><strong>Bug Fix:</strong> Fixed bug where the <em>VerificationURIComplete</em> parameter of the auth callback was not returning a valid string. This was fixed in 1.6.2 and regressed in 1.7.x.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="connect"><strong>Connect</strong><a href="#connect" class="hash-link" aria-label="Direct link to connect" title="Direct link to connect" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>New:</strong> Added <strong>EOS_Connect_TransferDeviceIdAccount</strong> API. This function allows transferring local game progression created using Device ID in the scenario where the destination keychain already has an existing product user that needs to be replaced with the local game progression.</li>
+<li class=""><strong>New:</strong> Added <strong>EOS_Connect_UnlinkAccount</strong> API. This function allows the application to recover the local user from situations where they accidentally create a new product user while having already used the application on another platform. This unlinking effectively resets the user flow, allowing the local user to re-enter the first time game experience flow.</li>
+<li class=""><strong>EOS_Connect_CreateDeviceId</strong> will now return an error result if attempted to be used by a dedicated server.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="core"><strong>Core</strong><a href="#core" class="hash-link" aria-label="Direct link to core" title="Direct link to core" translate="no">​</a></h3>
+<ul>
+<li class="">A small comment quality and improvement pass was made over the entire API to provide better documentation as well as improvements to our online API reference</li>
+<li class="">Added additional logging during initialization to warn that <strong>EOS_XXXX_InitializeOptions</strong> isn’t set on platforms that expect them to be.</li>
+<li class=""><strong>Bug Fix:</strong> Fixed off by one issue with <strong>EOS_EpicAccountId_ToString</strong> and <strong>EOS_ProductUsertId_ToString</strong> in buffer length calculations</li>
+<li class=""><strong>Bug Fix:</strong> Fix duplicate definition of <strong>FIOSAsyncTask</strong> when the SDK is used with UE4 on iOS and macOS</li>
+<li class=""><strong>Bug Fix:</strong> Mac can now correctly determine if it was launched by the Epic Games Launcher.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ecommerce"><strong>ECommerce</strong><a href="#ecommerce" class="hash-link" aria-label="Direct link to ecommerce" title="Direct link to ecommerce" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Bug Fix:</strong> Improved logic for determining if local Ecom data is stale. This is to resolve some false negatives caused by clock skew between the server and the client.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="friends"><strong>Friends</strong><a href="#friends" class="hash-link" aria-label="Direct link to friends" title="Direct link to friends" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>New:</strong> Add support for caching and notifying about Friend invites when the <strong>EOS_AS_FriendsManagement</strong> scope is enabled.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="leaderboards"><strong>Leaderboards</strong><a href="#leaderboards" class="hash-link" aria-label="Direct link to leaderboards" title="Direct link to leaderboards" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Bug Fix:</strong> Fixed issue with <strong>EOS_Leaderboards_QueryLeaderboardUserScores</strong> calling callbacks multiple times when querying with a large number of users or stats.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="lobbies"><strong>Lobbies</strong><a href="#lobbies" class="hash-link" aria-label="Direct link to lobbies" title="Direct link to lobbies" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Bug Fix:</strong> Fixed the accuracy of the AvailableSlots variable on the <strong>EOS_LobbyDetails_Info</strong> data structure. It should now always be correct.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="mobile"><strong>Mobile</strong><a href="#mobile" class="hash-link" aria-label="Direct link to mobile" title="Direct link to mobile" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Bug Fix:</strong> Mobile Auth Login – URLs are now properly encoded, when additional scopes are requested.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="p2p"><strong>P2P</strong><a href="#p2p" class="hash-link" aria-label="Direct link to p2p" title="Direct link to p2p" translate="no">​</a></h3>
+<ul>
+<li class="">P2P functionality will now lazily initialize when first accessed instead of when <strong>EOS_Platform_Create</strong> is called to reduce resource usage for applications that do not require P2P.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="samples"><strong>Samples</strong><a href="#samples" class="hash-link" aria-label="Direct link to samples" title="Direct link to samples" translate="no">​</a></h3>
+<ul>
+<li class="">Changed config name for Steam version of AuthAndFriends project (“Steam_<em>” instead of “</em>_Steam”) so default is non-Steam config.</li>
+<li class="">Added support for continuing login with an external account using <strong>EOS_Auth_LinkAccount</strong> with a continuation token. When a login attempt results in <strong>EOS_InvalidUser</strong> the continuation token can be used immediately to continue the login flow or at a later time to when the application is ready.</li>
+<li class=""><strong>Bug Fix:</strong> Fixed Steam App Ticket string buffer size, it depends on Steam App Ticket size instead of having a hard limit of 256.</li>
+<li class=""><strong>Bug Fix:</strong> Fixed a bug where the sample needs to wait for the lobby leave to complete before continuing the lobby join. Otherwise the sample would just fail to join and not be in any lobby. This occurs when trying to join a lobby associated with the Social Overlay while in a lobby associated with the Social Overlay.</li>
+<li class=""><strong>Bug Fix:</strong> Fixed CMakeLists file for AuthAndFriends for Mac / Linux</li>
+<li class=""><strong>Bug Fix:</strong> Fixed login in C# sample if persistent auth fails</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="session-based-matchmaking"><strong>Session Based Matchmaking</strong><a href="#session-based-matchmaking" class="hash-link" aria-label="Direct link to session-based-matchmaking" title="Direct link to session-based-matchmaking" translate="no">​</a></h3>
+<ul>
+<li class="">Added the ability to set the session ID at creation time. This will allow developers to use <strong>EOS_SessionSearch_Find</strong> and <strong>EOS_SessionSearch_SetSessionId</strong> with a session ID structure of your choosing. Sessions don’t need to be public with your own special attribute to find them for private sessions.</li>
+<li class=""><strong>WARNING</strong> – this value must be globally unique throughout your application’s ecosystem, failure to do so will return <strong>EOS_Sessions_SessionAlreadyExists</strong>.</li>
+<li class=""><strong>Bug Fix:</strong> Session interface now allows <strong>EOS_SessionSearch_SetTargetUserId</strong> for any target user ID as long as they are already registered with the session and the session is advertised publicly.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="social-overlay"><strong>Social Overlay</strong><a href="#social-overlay" class="hash-link" aria-label="Direct link to social-overlay" title="Direct link to social-overlay" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Bug Fix:</strong> The Social Overlay could have entered a state at initialization where the application which uses achievements would not have them available. This would happen if the access to the achievements service had a momentary blip. The SDK will now recover from this and retry.</li>
+<li class=""><strong>Bug Fix:</strong> Fixed a bug where a new user may never get the Social Overlay. The Social Overlay will now reinitialize after the association of the Product User ID and the Epic Account ID has been established.</li>
+<li class=""><strong>Bug Fix:</strong> Fixed a bug where the use of Achievements without Stats would disable the Achievements feature in the Social Overlay.</li>
+<li class=""><strong>Bug Fix:</strong> Fixed a bug which could cause some users to never have access to the Social Overlay on their first login to the product.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="stats"><strong>Stats</strong><a href="#stats" class="hash-link" aria-label="Direct link to stats" title="Direct link to stats" translate="no">​</a></h3>
+<ul>
+<li class="">Updated all EOS Stats options structs to always require a TargetUserId value. For all network operations a LocalUserId value will also be required. This is a change to conform existing SDK options patterns.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="userinfo">UserInfo<a href="#userinfo" class="hash-link" aria-label="Direct link to UserInfo" title="Direct link to UserInfo" translate="no">​</a></h3>
+<ul>
+<li class="">Added <strong>EOS_UserInfo_QueryUserInfoByExternalAccount</strong> to allow querying for user info using an external account ID and external account type.</li>
+<li class=""><strong>Bug Fix:</strong> <strong>EOS_UserInfo_QueryUserInfo</strong> has additional checks for invalid (null) target user IDs. It was previously possible to send a request devoid of any IDs and get an unexpected error from the backend. This is now prevented by the client API.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="programming-upgrade-notes"><strong>PROGRAMMING UPGRADE NOTES</strong><a href="#programming-upgrade-notes" class="hash-link" aria-label="Direct link to programming-upgrade-notes" title="Direct link to programming-upgrade-notes" translate="no">​</a></h2>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="session-based-matchmaking-1"><strong>Session Based Matchmaking</strong><a href="#session-based-matchmaking-1" class="hash-link" aria-label="Direct link to session-based-matchmaking-1" title="Direct link to session-based-matchmaking-1" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>Bug Fix:</strong> Added <strong>EOS_CO_ONEOF</strong> and <strong>EOS_CO_NOTONEOF</strong> enumerations to the search criteria, but these enumerations are not available for public use at this time.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="stats-1"><strong>Stats</strong><a href="#stats-1" class="hash-link" aria-label="Direct link to stats-1" title="Direct link to stats-1" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>EOS_Stats_IngestStatOptions</strong> now requires both LocalUserId and TargetUserId. The TargetUserId must always be valid. When ingesting from a client these must be the same value. When ingesting from a dedicated server then LocalUserId will be ignored and should be null.</li>
+<li class=""><strong>EOS_Stats_QueryStatsOptions</strong> now requires both LocalUserId and TargetUserId. The TargetUserId must always be valid. When querying from a client the LocalUserId must be set to a user which is locally connected. When querying from a dedicated server then LocalUserId will be ignored and should be null.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="important-notes"><strong>IMPORTANT NOTES</strong><a href="#important-notes" class="hash-link" aria-label="Direct link to important-notes" title="Direct link to important-notes" translate="no">​</a></h4>
+<ul>
+<li class="">Android may have browser issues in SDK if there are multiple account/profile contexts.</li>
+</ul></div></article><nav class="pagination-nav docusaurus-mt-lg" aria-label="Blog post page navigation"><a class="pagination-nav__link pagination-nav__link--prev" href="/changelog/1-7-7"><div class="pagination-nav__sublabel">Newer post</div><div class="pagination-nav__label">EOSCore 1.7.7</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/changelog/1-7-3"><div class="pagination-nav__sublabel">Older post</div><div class="pagination-nav__label">EOSCore 1.7.3</div></a></nav></main><div class="col col--2"><div class="tableOfContents_bqdL thin-scrollbar"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#general" class="table-of-contents__link toc-highlight"><strong>General</strong></a></li><li><a href="#android" class="table-of-contents__link toc-highlight"><strong>Android</strong></a></li><li><a href="#auth-interface" class="table-of-contents__link toc-highlight"><strong>Auth</strong> <strong>Interface</strong></a></li><li><a href="#connect-interface" class="table-of-contents__link toc-highlight"><strong>Connect Interface</strong></a></li><li><a href="#userinfo-interface" class="table-of-contents__link toc-highlight"><strong>UserInfo Interface</strong></a></li><li><a href="#eos-sdk-180-changelog" class="table-of-contents__link toc-highlight"><strong>EOS SDK 1.8.0 Changelog</strong></a><ul><li><a href="#new-features" class="table-of-contents__link toc-highlight"><strong>NEW FEATURES</strong></a></li><li><a href="#achievements" class="table-of-contents__link toc-highlight"><strong>Achievements</strong></a></li><li><a href="#authentication" class="table-of-contents__link toc-highlight"><strong>Authentication</strong></a></li><li><a href="#connect" class="table-of-contents__link toc-highlight"><strong>Connect</strong></a></li><li><a href="#core" class="table-of-contents__link toc-highlight"><strong>Core</strong></a></li><li><a href="#ecommerce" class="table-of-contents__link toc-highlight"><strong>ECommerce</strong></a></li><li><a href="#friends" class="table-of-contents__link toc-highlight"><strong>Friends</strong></a></li><li><a href="#leaderboards" class="table-of-contents__link toc-highlight"><strong>Leaderboards</strong></a></li><li><a href="#lobbies" class="table-of-contents__link toc-highlight"><strong>Lobbies</strong></a></li><li><a href="#mobile" class="table-of-contents__link toc-highlight"><strong>Mobile</strong></a></li><li><a href="#p2p" class="table-of-contents__link toc-highlight"><strong>P2P</strong></a></li><li><a href="#samples" class="table-of-contents__link toc-highlight"><strong>Samples</strong></a></li><li><a href="#session-based-matchmaking" class="table-of-contents__link toc-highlight"><strong>Session Based Matchmaking</strong></a></li><li><a href="#social-overlay" class="table-of-contents__link toc-highlight"><strong>Social Overlay</strong></a></li><li><a href="#stats" class="table-of-contents__link toc-highlight"><strong>Stats</strong></a></li><li><a href="#userinfo" class="table-of-contents__link toc-highlight">UserInfo</a></li></ul></li><li><a href="#programming-upgrade-notes" class="table-of-contents__link toc-highlight"><strong>PROGRAMMING UPGRADE NOTES</strong></a></li></ul></div></div></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">eelDev</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://eeldev.com" target="_blank" rel="noopener noreferrer" class="footer__link-item">Website<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.fab.com/listings/8e78818d-4662-4c6d-8ab2-6e22b9d3595e" target="_blank" rel="noopener noreferrer" class="footer__link-item">EOSCore on Fab<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Community</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://discord.gg/3Yu7pEy" target="_blank" rel="noopener noreferrer" class="footer__link-item">Discord<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.youtube.com/channel/UC6Rhr_F5BxwfTtcADVPUNYA" target="_blank" rel="noopener noreferrer" class="footer__link-item">YouTube<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://twitter.com/dryeeldev" target="_blank" rel="noopener noreferrer" class="footer__link-item">Twitter<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 eelDev AB</div></div></div></footer></div>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="blog-wrapper blog-post-page plugin-blog plugin-id-default" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">EOSCore 1.9.2.8 | EOSCore Documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://eoscore.eeldev.com/changelog/1-9-2-8"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docusaurus_tag" content="default"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docsearch:docusaurus_tag" content="default"><meta data-rh="true" property="og:title" content="EOSCore 1.9.2.8 | EOSCore Documentation"><meta data-rh="true" name="description" content="GENERAL"><meta data-rh="true" property="og:description" content="GENERAL"><meta data-rh="true" property="og:type" content="article"><meta data-rh="true" property="article:published_time" content="2022-08-30T17:44:02.000Z"><link data-rh="true" rel="icon" href="/img/eeldev_icon.png"><link data-rh="true" rel="canonical" href="https://eoscore.eeldev.com/changelog/1-9-2-8"><link data-rh="true" rel="alternate" href="https://eoscore.eeldev.com/changelog/1-9-2-8" hreflang="en"><link data-rh="true" rel="alternate" href="https://eoscore.eeldev.com/changelog/1-9-2-8" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://eoscore.eeldev.com/changelog/1-9-2-8","mainEntityOfPage":"https://eoscore.eeldev.com/changelog/1-9-2-8","url":"https://eoscore.eeldev.com/changelog/1-9-2-8","headline":"EOSCore 1.9.2.8","name":"EOSCore 1.9.2.8","description":"GENERAL","datePublished":"2022-08-30T17:44:02.000Z","author":[],"keywords":[],"isPartOf":{"@type":"Blog","@id":"https://eoscore.eeldev.com/changelog","name":"EOSCore Changelog"}}</script><link rel="alternate" type="application/rss+xml" href="/changelog/rss.xml" title="EOSCore Changelog RSS Feed">
+
+
+
+
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/assets/css/styles.67bf3055.css">
+<script src="/assets/js/runtime~main.fd05b273.js" defer="defer"></script>
+<script src="/assets/js/main.8a8e279b.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"dark"),document.documentElement.setAttribute("data-theme-choice",t||"dark")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand eel-brand" href="/"><span class="eel-logo"><span class="eel-logo__bracket">&lt;</span> eelDev<!-- --> <span class="eel-logo__bracket">/&gt;</span></span><span class="eel-brand__divider" aria-hidden="true"></span><span class="eel-brand__title">Documentation</span></a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://eeldev.com" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Website<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="colorModeToggle_DEke"><button type="button" class="clean-btn eel-mode-toggle" disabled="" aria-label="Switch to dark mode">Dark mode</button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search searchBarContainer_NW3z" dir="ltr"><svg aria-hidden="true" class="searchIcon_T3tP" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M6.02945 10.20327a4.17382 4.17382 0 1 1 4.17382-4.17382 4.15609 4.15609 0 0 1-4.17382 4.17382Zm9.69195 4.2199-4.8225-4.82338A5.88021 5.88021 0 0 0 12.058 6.02856 6.00467 6.00467 0 1 0 9.59979 10.8989l4.82338 4.82338a.89729.89729 0 0 0 1.29912 0 .89749.89749 0 0 0-.00087-1.29909Z"></path></svg><input placeholder="Search" aria-label="Search" class="navbar__search-input searchInput_YFbd" value=""><div class="loadingRing_RJI3 searchBarLoadingRing_YnHq"><div></div><div></div><div></div><div></div></div></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="container margin-vert--lg"><div class="row"><aside class="col col--3"><nav class="sidebar_re4s thin-scrollbar" aria-label="Blog recent posts navigation"><div class="sidebarItemTitle_pO2u margin-bottom--md">Recent releases</div><div role="group"><h3 class="yearGroupHeading_rMGB">2026</h3><ul class="sidebarItemList_Yudw clean-list"><li class="sidebarItem__DBe"><a class="sidebarItemLink_mo7H" href="/changelog/2-2-0">EOSCore 2.2.0</a></li><li class="sidebarItem__DBe"><a class="sidebarItemLink_mo7H" href="/changelog/2-1-0">EOSCore 2.1.0</a></li><li class="sidebarItem__DBe"><a class="sidebarItemLink_mo7H" href="/changelog/2-0-0">EOSCore 2.0.0</a></li><li class="sidebarItem__DBe"><a class="sidebarItemLink_mo7H" href="/changelog/1-9-8-8">EOSCore 1.9.8.8</a></li><li class="sidebarItem__DBe"><a class="sidebarItemLink_mo7H" href="/changelog/1-9-8-7">EOSCore 1.9.8.7</a></li></ul></div></nav></aside><main class="col col--7"><article class=""><header><h1 class="title_f1Hy">EOSCore 1.9.2.8</h1><div class="container_mt6G margin-vert--md"><time datetime="2022-08-30T17:44:02.000Z">August 30, 2022</time></div></header><div id="__blog-post-container" class="markdown"><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="general"><strong>GENERAL</strong><a href="#general" class="hash-link" aria-label="Direct link to general" title="Direct link to general" translate="no">​</a></h2>
+<ul>
+<li class="">Updated EOS SDK version to <strong>1.15.2</strong></li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="epic-online-services-eos-sdk">Epic Online Services (EOS) SDK<a href="#epic-online-services-eos-sdk" class="hash-link" aria-label="Direct link to Epic Online Services (EOS) SDK" title="Direct link to Epic Online Services (EOS) SDK" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="version-1152">Version 1.15.2<a href="#version-1152" class="hash-link" aria-label="Direct link to Version 1.15.2" title="Direct link to Version 1.15.2" translate="no">​</a></h3>
+<p><em>August 26, 2022</em></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="release-notes">RELEASE NOTES<a href="#release-notes" class="hash-link" aria-label="Direct link to RELEASE NOTES" title="Direct link to RELEASE NOTES" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="new-features">New features<a href="#new-features" class="hash-link" aria-label="Direct link to New features" title="Direct link to New features" translate="no">​</a></h2>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="apple-silicon-support-on-mac">Apple silicon support on Mac<a href="#apple-silicon-support-on-mac" class="hash-link" aria-label="Direct link to Apple silicon support on Mac" title="Direct link to Apple silicon support on Mac" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>New</strong>: The SDK now supports Apple silicon on Mac as a universal dylib.<!-- -->
+<ul>
+<li class=""><strong>Note</strong>: Anti-cheat currently does not support Apple silicon.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="updates-new-bug-fixes-improvements-deprecations">Updates: new, bug fixes, improvements, deprecations<a href="#updates-new-bug-fixes-improvements-deprecations" class="hash-link" aria-label="Direct link to Updates: new, bug fixes, improvements, deprecations" title="Direct link to Updates: new, bug fixes, improvements, deprecations" translate="no">​</a></h2>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="anti-cheat"><strong>Anti-cheat</strong><a href="#anti-cheat" class="hash-link" aria-label="Direct link to anti-cheat" title="Direct link to anti-cheat" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>New</strong>: In the configuration file <code>anticheat_integritytool.cfg</code>, you can now configure settings for your game client, such as the maximum number of active instances of your game allowed on a player’s machine.</li>
+<li class=""><strong>Bug fix:</strong> We have resolved a crash in <code>EOS_AntiCheatClient_RegisterPeer</code> that occurred if you used SDK 1.15 without rebuilding your project with new headers.</li>
+<li class=""><strong>Bug fix:</strong> The anti-cheat server no longer retries HTTP requests that failed due to EOS service downtime. In addition, the anti-cheat server no longer retries when the player has left the game session.</li>
+<li class=""><strong>Bug fix:</strong> We fixed a bug in the anti-cheat integrity tool on Unix and macOS that was introduced with SDK 1.15: the tool outputted to the wrong location. The output is now correctly located in the <code>EasyAntiCheat/Certificates</code> folder, which is in line with the behavior of previous SDK versions.</li>
+<li class=""><strong>Bug fix:</strong> Fixed an issue so the anti-cheat bootstrapper no longer tries to load a cached module if the anti-cheat service is disabled.</li>
+<li class=""><strong>Bug fix:</strong> Fixed a crash on SDK initialization for some macOS Monterey systems.</li>
+<li class=""><strong>Bug fix:</strong> Fixed an issue where the anti-cheat bootstrapper lagged on players’ machines running AMD Ryzen CPUs.</li>
+<li class=""><strong>Bug fix:</strong> Fixed an issue where the anti-cheat bootstrapper failed to initialize if the player’s GPU does not support textures larger than 2048×2048.</li>
+<li class=""><strong>Bug fix:</strong>: Fixed an issue where the anti-cheat bootstrapper’s user interface was hard to see if the splash screen is primarily white, or has white elements.</li>
+<li class=""><strong>Bug fix:</strong>: Fixed a compatibility issue between the Anti-Cheat bootstrapper and the latest version of Arch Linux. This issue will also affect the Steam Deck when attempting to run games compiled for Windows using Proton.<!-- -->
+<ul>
+<li class="">To apply the fix, replace the old version of <code>start_protected_game.exe</code> with the new one packaged in this release and proceed to release an up-to-date Linux anti-cheat module for your game on the dev portal. No other changes are needed.</li>
+</ul>
+</li>
+<li class=""><strong>Improvement:</strong> The anti-cheat bootstrapper’s binary (executable file) is now inside a bundle. This executable bundle means:<!-- -->
+<ul>
+<li class="">We have added a default icon to the macOS executable bundle, so it now has the same icon on macOS as it does on Windows.</li>
+</ul>
+</li>
+<li class=""><strong>Improvement:</strong> The anti-cheat bootstrapper no longer caches its resources onto a player’s machine’s hard disk.</li>
+<li class=""><strong>Improvement:</strong> On Windows, the anti-cheat bootstrapper now displays your game executable’s icon in the taskbar. If you add a custom icon in the <code>~/&lt;game root&gt;/ EasyAntiCheat</code> directory, it overwrites the default icon.</li>
+<li class=""><strong>Improvement:</strong> The anti-cheat integrity tool now has more usage samples. You can see them by running <code>anticheat_integritytool.exe --help</code>.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="authentication">Authentication<a href="#authentication" class="hash-link" aria-label="Direct link to Authentication" title="Direct link to Authentication" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>New</strong>: If you disable the EOS overlay in your game or it is not installed, Auth Interface uses a system browser so players can sign in.</li>
+<li class=""><strong>Bug Fix</strong>: Fixed an issue where, on a flakey network, the logout callback fired multiple times and returned success multiple times.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="connect">Connect<a href="#connect" class="hash-link" aria-label="Direct link to Connect" title="Direct link to Connect" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>Bug fix:</strong>: Fixed <code>EOS_Connect_Login</code> failing to accommodate UTF-8 character lengths up to the 32 char limit.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="eos-core">EOS core<a href="#eos-core" class="hash-link" aria-label="Direct link to EOS core" title="Direct link to EOS core" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>New</strong>: iOS and Android samples now use examples of the SDK 1.15 suspend/resume and network connect/disconnect APIs.</li>
+<li class=""><strong>New</strong>: The EOS SDK now requires Steamworks API (<code>EOS_IntegratedPlatform_Steam_Options</code>). You must use the Steamworks API for Steamworks SDK version 1.48 or later. If you use Steamworks earlier than 1.48, Steam integration does not work.</li>
+<li class=""><strong>Bug fix:</strong> <code>EOS_Platform_Create</code> now correctly detects pre-SDK 1.15 header files and treats the default <code>EOS_ENetworkStatus</code> to <code>EOS_NS_Online</code> on all console platforms.<!-- -->
+<ul>
+<li class=""><strong>Now</strong>: On all console platforms, the default network status is offline. This provides better management when you use <code>EOS_Platform_SetNetworkStatus</code>.</li>
+<li class=""><strong>Previously</strong>: On console platforms, you should only call <code>EOS_Platform_Create</code> when the game was online. You needed to call <code>EOS_Platform_Release</code> first if the game was offline. SDK 1.15 did not maintain this if your game used pre SDK 1.15 header files. This fix resolves that.</li>
+</ul>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="p2p">P2P<a href="#p2p" class="hash-link" aria-label="Direct link to P2P" title="Direct link to P2P" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>New</strong>: Fixed a performance issue in <code>EOS_P2P_SendPacket</code> that was caused by thread-synchronization blocking in an internal library.</li>
+<li class=""><strong>New</strong>: <code>EOS_P2P_ReceivePacket</code> no longer requires calls to <code>EOS_Platform_Tick</code> to receive new packets.</li>
+<li class=""><strong>New</strong>: Added a new field to <code>EOS_P2P_SendPacket</code>. The new field, called <code>DisableAutoAcceptConnection</code>, allows automatic acceptance of connections in packet-sending logic.<!-- -->
+<ul>
+<li class="">If you use this option, your game must always use <code>EOS_P2P_AcceptConnection</code> to open connections.</li>
+<li class="">If you use <code>EOS_P2P_SendPacket</code>, it now returns <code>EOS_EResult::EOS_NoConnection</code> when it fails under the following two cirumstances:<!-- -->
+<ul>
+<li class="">The remote peer has not accepted the connection.</li>
+<li class="">The connection has closed since the last time the remote peer accepted it.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class=""><strong>New</strong>: Added a function, called <code>EOS_P2P_AddNotifyPeerConnectionInterrupted</code>, which listens for non-fatal disconnects in the connection. If this function returns a disconnect, one of the following callbacks fire to let your game know the connection status:<!-- -->
+<ul>
+<li class=""><code>EOS_P2P_OnPeerConnectionEstablishedCallback</code> – the connection is re-established.</li>
+<li class=""><code>EOS_P2P_OnRemoteConnectionClosedCallback</code> – the connection has failed to reconnect and is closed.</li>
+</ul>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="ecom">Ecom<a href="#ecom" class="hash-link" aria-label="Direct link to Ecom" title="Direct link to Ecom" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>New</strong>: Added <code>ReleaseDate</code> and <code>EffectiveDate</code> to <code>EOS_Ecom_CatalogOffer</code>.</li>
+<li class=""><strong>New</strong>* Introduced two new APIs to the Ecom Interface:<!-- -->
+<ul>
+<li class=""><code>EOS_Ecom_GetLastRedeemedEntitlementsCount</code> to fetch the number of entitlements that were redeemed during the last <code>EOS_Ecom_RedeemEntitlements</code> call.</li>
+<li class=""><code>EOS_Ecom_CopyLastRedeemedEntitlementByIndex</code> to fetch a redeemed entitlement ID from an index.</li>
+</ul>
+</li>
+<li class=""><strong>Bug fix:</strong> <code>EOS_Ecom_RedeemEntitlements</code> no longer returns Success when passed incorrect entitlement ID(s).</li>
+<li class=""><strong>Deprecated</strong>: We deprecated the <code>PurchasedCount</code> field from <code>EOS_ECom_CatalogOffer</code>.<!-- -->
+<ul>
+<li class=""><strong>Note</strong>: Do not use the <code>PurchasedCount</code> field.</li>
+<li class=""><strong>Now</strong>: The <code>PurchasedCount</code> field always has a value of <code>0</code>.</li>
+<li class=""><strong>Previously</strong>: In pre-SDK 1.15.2, the EOS service sends<code>PurchasedCount</code> with a value of <code>0</code> unless you have configured <code>PurchaseLimit</code> for the offer. We will not support this behavior indefinitely, so do not depend on this value.</li>
+</ul>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="samples">Samples<a href="#samples" class="hash-link" aria-label="Direct link to Samples" title="Direct link to Samples" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>New</strong>: In the sample projects, Steam login now uses Steam Auth Session Tickets instead of Steam Encryption Application Tickets for improved security.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="session-based-matchmaking">Session-based matchmaking<a href="#session-based-matchmaking" class="hash-link" aria-label="Direct link to Session-based matchmaking" title="Direct link to Session-based matchmaking" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>Bug fix</strong>: Fixed <code>EOS_Sessions_JoinSession</code> so it no longer invokes <code>CompletionDelegate</code> multiple times, and no longer returns <code>EOS_NotFound</code> when the operation requires <code>HTTP</code> retries.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="platform-specific">Platform-specific<a href="#platform-specific" class="hash-link" aria-label="Direct link to Platform-specific" title="Direct link to Platform-specific" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="macos">macOS<a href="#macos" class="hash-link" aria-label="Direct link to macOS" title="Direct link to macOS" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>Bug fix:</strong>: Fixed an issue where the Dev Auth Tool and anti-cheat bootstrapper did not open on macOS.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="console-general">Console general<a href="#console-general" class="hash-link" aria-label="Direct link to Console general" title="Direct link to Console general" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>New</strong>: The EOS SDKs for consoles are now pinned to two release versions of a console’s SDK. The two release versions of a console’s SDK (Microsoft’s Xbox SDKs, Sony’s PlayStation SDKs, and Nintendo’s Switch SDKs, for example) are:<!-- -->
+<ul>
+<li class="">The latest release version.</li>
+<li class="">The previous release version.</li>
+<li class=""><strong>Note</strong>: This applies to the EOS SDK for all consoles and to all future releases of the EOS SDKs for consoles.</li>
+</ul>
+</li>
+<li class=""><strong>Bug fix:</strong>: <code>EOS_Platform_Create</code> now correctly detects pre-SDK 1.15 header files and treats the default <code>EOS_ENetworkStatus</code> to <code>EOS_NS_Online</code> on all platforms. This resolves a backwards compatibility issue on consoles.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="sony-playstation">Sony PlayStation<a href="#sony-playstation" class="hash-link" aria-label="Direct link to Sony PlayStation" title="Direct link to Sony PlayStation" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>New</strong>: Added version support for PS4 SDK 9.008.001 and retained support for PS5 SDK 4.000.00.31.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="nintendo-switch">Nintendo Switch<a href="#nintendo-switch" class="hash-link" aria-label="Direct link to Nintendo Switch" title="Direct link to Nintendo Switch" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>New</strong>: Added version support for Nintendo Switch SDK 14.3.0 and retained support for Nintendo Switch SDK 13.3.2.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="microsoft-xbox">Microsoft Xbox<a href="#microsoft-xbox" class="hash-link" aria-label="Direct link to Microsoft Xbox" title="Direct link to Microsoft Xbox" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>New</strong>: Added version support for Xbox GDK 220301 and retained support for Xbox GDK 211001.</li>
+</ul></div></article><nav class="pagination-nav docusaurus-mt-lg" aria-label="Blog post page navigation"><a class="pagination-nav__link pagination-nav__link--prev" href="/changelog/1-9-2-9"><div class="pagination-nav__sublabel">Newer post</div><div class="pagination-nav__label">EOSCore 1.9.2.9</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/changelog/1-9-2-7"><div class="pagination-nav__sublabel">Older post</div><div class="pagination-nav__label">EOSCore 1.9.2.7</div></a></nav></main><div class="col col--2"><div class="tableOfContents_bqdL thin-scrollbar"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#general" class="table-of-contents__link toc-highlight"><strong>GENERAL</strong></a></li><li><a href="#epic-online-services-eos-sdk" class="table-of-contents__link toc-highlight">Epic Online Services (EOS) SDK</a><ul><li><a href="#version-1152" class="table-of-contents__link toc-highlight">Version 1.15.2</a></li></ul></li><li><a href="#release-notes" class="table-of-contents__link toc-highlight">RELEASE NOTES</a></li><li><a href="#new-features" class="table-of-contents__link toc-highlight">New features</a></li><li><a href="#updates-new-bug-fixes-improvements-deprecations" class="table-of-contents__link toc-highlight">Updates: new, bug fixes, improvements, deprecations</a><ul><li><a href="#platform-specific" class="table-of-contents__link toc-highlight">Platform-specific</a></li></ul></li></ul></div></div></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">eelDev</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://eeldev.com" target="_blank" rel="noopener noreferrer" class="footer__link-item">Website<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.fab.com/listings/8e78818d-4662-4c6d-8ab2-6e22b9d3595e" target="_blank" rel="noopener noreferrer" class="footer__link-item">EOSCore on Fab<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Community</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://discord.gg/3Yu7pEy" target="_blank" rel="noopener noreferrer" class="footer__link-item">Discord<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.youtube.com/channel/UC6Rhr_F5BxwfTtcADVPUNYA" target="_blank" rel="noopener noreferrer" class="footer__link-item">YouTube<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://twitter.com/dryeeldev" target="_blank" rel="noopener noreferrer" class="footer__link-item">Twitter<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 eelDev AB</div></div></div></footer></div>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="blog-wrapper blog-post-page plugin-blog plugin-id-default" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">EOSCore 1.9.1.6 | EOSCore Documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://eoscore.eeldev.com/changelog/1-9-1-6"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docusaurus_tag" content="default"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docsearch:docusaurus_tag" content="default"><meta data-rh="true" property="og:title" content="EOSCore 1.9.1.6 | EOSCore Documentation"><meta data-rh="true" name="description" content="GENERAL"><meta data-rh="true" property="og:description" content="GENERAL"><meta data-rh="true" property="og:type" content="article"><meta data-rh="true" property="article:published_time" content="2022-02-13T19:22:59.000Z"><link data-rh="true" rel="icon" href="/img/eeldev_icon.png"><link data-rh="true" rel="canonical" href="https://eoscore.eeldev.com/changelog/1-9-1-6"><link data-rh="true" rel="alternate" href="https://eoscore.eeldev.com/changelog/1-9-1-6" hreflang="en"><link data-rh="true" rel="alternate" href="https://eoscore.eeldev.com/changelog/1-9-1-6" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://eoscore.eeldev.com/changelog/1-9-1-6","mainEntityOfPage":"https://eoscore.eeldev.com/changelog/1-9-1-6","url":"https://eoscore.eeldev.com/changelog/1-9-1-6","headline":"EOSCore 1.9.1.6","name":"EOSCore 1.9.1.6","description":"GENERAL","datePublished":"2022-02-13T19:22:59.000Z","author":[],"keywords":[],"isPartOf":{"@type":"Blog","@id":"https://eoscore.eeldev.com/changelog","name":"EOSCore Changelog"}}</script><link rel="alternate" type="application/rss+xml" href="/changelog/rss.xml" title="EOSCore Changelog RSS Feed">
+
+
+
+
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/assets/css/styles.67bf3055.css">
+<script src="/assets/js/runtime~main.fd05b273.js" defer="defer"></script>
+<script src="/assets/js/main.8a8e279b.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"dark"),document.documentElement.setAttribute("data-theme-choice",t||"dark")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand eel-brand" href="/"><span class="eel-logo"><span class="eel-logo__bracket">&lt;</span> eelDev<!-- --> <span class="eel-logo__bracket">/&gt;</span></span><span class="eel-brand__divider" aria-hidden="true"></span><span class="eel-brand__title">Documentation</span></a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://eeldev.com" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Website<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="colorModeToggle_DEke"><button type="button" class="clean-btn eel-mode-toggle" disabled="" aria-label="Switch to dark mode">Dark mode</button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search searchBarContainer_NW3z" dir="ltr"><svg aria-hidden="true" class="searchIcon_T3tP" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M6.02945 10.20327a4.17382 4.17382 0 1 1 4.17382-4.17382 4.15609 4.15609 0 0 1-4.17382 4.17382Zm9.69195 4.2199-4.8225-4.82338A5.88021 5.88021 0 0 0 12.058 6.02856 6.00467 6.00467 0 1 0 9.59979 10.8989l4.82338 4.82338a.89729.89729 0 0 0 1.29912 0 .89749.89749 0 0 0-.00087-1.29909Z"></path></svg><input placeholder="Search" aria-label="Search" class="navbar__search-input searchInput_YFbd" value=""><div class="loadingRing_RJI3 searchBarLoadingRing_YnHq"><div></div><div></div><div></div><div></div></div></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="container margin-vert--lg"><div class="row"><aside class="col col--3"><nav class="sidebar_re4s thin-scrollbar" aria-label="Blog recent posts navigation"><div class="sidebarItemTitle_pO2u margin-bottom--md">Recent releases</div><div role="group"><h3 class="yearGroupHeading_rMGB">2026</h3><ul class="sidebarItemList_Yudw clean-list"><li class="sidebarItem__DBe"><a class="sidebarItemLink_mo7H" href="/changelog/2-2-0">EOSCore 2.2.0</a></li><li class="sidebarItem__DBe"><a class="sidebarItemLink_mo7H" href="/changelog/2-1-0">EOSCore 2.1.0</a></li><li class="sidebarItem__DBe"><a class="sidebarItemLink_mo7H" href="/changelog/2-0-0">EOSCore 2.0.0</a></li><li class="sidebarItem__DBe"><a class="sidebarItemLink_mo7H" href="/changelog/1-9-8-8">EOSCore 1.9.8.8</a></li><li class="sidebarItem__DBe"><a class="sidebarItemLink_mo7H" href="/changelog/1-9-8-7">EOSCore 1.9.8.7</a></li></ul></div></nav></aside><main class="col col--7"><article class=""><header><h1 class="title_f1Hy">EOSCore 1.9.1.6</h1><div class="container_mt6G margin-vert--md"><time datetime="2022-02-13T19:22:59.000Z">February 13, 2022</time></div></header><div id="__blog-post-container" class="markdown"><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="general"><strong>GENERAL</strong><a href="#general" class="hash-link" aria-label="Direct link to general" title="Direct link to general" translate="no">​</a></h2>
+<ul>
+<li class="">Updated <strong>EOS SDK</strong> to <strong>1.14.2</strong></li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="version-1142"><strong>Version 1.14.2</strong><a href="#version-1142" class="hash-link" aria-label="Direct link to version-1142" title="Direct link to version-1142" translate="no">​</a></h2>
+<p><em>February 1, 2022</em></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="release-notes"><strong>RELEASE NOTES</strong><a href="#release-notes" class="hash-link" aria-label="Direct link to release-notes" title="Direct link to release-notes" translate="no">​</a></h3>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="anticheat"><strong>AntiCheat</strong><a href="#anticheat" class="hash-link" aria-label="Direct link to anticheat" title="Direct link to anticheat" translate="no">​</a></h5>
+<ul>
+<li class=""><strong>New</strong>:The<!-- --> anti-cheat bootstrapper now supports specifying the name of the .json from which the values will be parsed. To provide a custom .json file invoke the bootstrapper with the following included: -anticheat_settings=Custom.json. Note that the file must still be placed in the same directory as before.</li>
+<li class=""><strong>Bug Fix</strong>: Fixed the anti-cheat bootstrapper failing to launch for users with non-ASCII characters in their Windows username.</li>
+<li class=""><strong>Bug fix</strong>: Fixed an issue where the anti-cheat bootstrapper would strip quotes when forwarding arguments.</li>
+<li class=""><strong>Bug Fix</strong>: Fixed the Steam Overlay initializing on the anti-cheat bootstrapper loading window.</li>
+<li class=""><strong>Bug Fix</strong>: Fixed anti-cheat bug that caused games to fail to start on Fedora Linux.</li>
+<li class=""><strong>Bug Fix</strong>: Fixed the anti-cheat integrity tool sometimes failing for working directory paths that include non-ASCII characters.</li>
+<li class=""><strong>Bug Fix</strong>: Fixed a possible memory leak in AntiCheatServer.</li>
+<li class=""><strong>Bug Fix</strong>: Fixed a potential crash with a very high number of players in a single game server or with a poor backend connection.</li>
+<li class="">Improved layout of anti-cheat integrity catalog files.</li>
+<li class="">The anti-cheat interface’s ProtectMessage and UnprotectMessage functions may now be called from any thread, however they are not thread safe and must not be called from more than one thread concurrently.</li>
+<li class="">Improved error logging for ProtectMessage and UnprotectMessage.</li>
+</ul>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="authentication"><strong>Authentication</strong><a href="#authentication" class="hash-link" aria-label="Direct link to authentication" title="Direct link to authentication" translate="no">​</a></h5>
+<ul>
+<li class=""><strong>Bug Fix</strong>: Fixed EOS_Auth_VerifyIdToken failing for tokens that were received from game clients using a differing Client ID from the server’s Client ID.</li>
+<li class=""><strong>Bug Fix</strong>: Fixed EOS_Auth_VerifyIdToken not being allowed to be called by game clients.</li>
+<li class=""><strong>Bug Fix</strong>: Fixed EOS_Auth_VerifyIdToken not rejecting expired tokens.</li>
+<li class="">Added returning ApplicationId, ClientId, ProductId, SandboxId, DeploymentId and external account information in <strong><code>EOS_Auth_VerifyIdTokenCallbackInfo</code></strong> to the caller.</li>
+</ul>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="connect"><strong>Connect</strong><a href="#connect" class="hash-link" aria-label="Direct link to connect" title="Direct link to connect" translate="no">​</a></h5>
+<ul>
+<li class=""><strong>Bug Fix</strong>: Fixed an issue where the <strong><code>EOS_Connect_AddNotifyLoginStatusChanged</code></strong> would not fire when auth expires except in rare cases. Registered callbacks will now correctly be notified when a user is logged out due to auth expiration.</li>
+<li class=""><strong>Bug Fix</strong>: Fixed <strong><code>EOS_Connect_VerifyIdToken</code></strong> failing for tokens that were received from game clients using a differing Client ID from the server’s Client ID.</li>
+<li class=""><strong>Bug Fix</strong>: Fixed <strong><code>EOS_Connect_VerifyIdToken</code></strong> not being allowed to be called by game clients.</li>
+<li class=""><strong>Bug Fix</strong>: Fixed <strong><code>EOS_Connect_VerifyIdToken</code></strong> not rejecting expired tokens.</li>
+<li class="">Added returning 88<code>ClientId</code><strong>,</strong><code>ProductId</code><strong>,</strong><code>SandboxId</code><strong>and</strong><code>DeploymentId</code><strong>in</strong><code>EOS_Connect_VerifyIdTokenCallbackInfo</code>** to the caller.</li>
+</ul>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="core"><strong>Core</strong><a href="#core" class="hash-link" aria-label="Direct link to core" title="Direct link to core" translate="no">​</a></h5>
+<ul>
+<li class=""><strong>New</strong>: The EOS SDK version and configuration information are now written to log output on startup to help with troubleshooting.</li>
+</ul>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="ecommerce"><strong>Ecommerce</strong><a href="#ecommerce" class="hash-link" aria-label="Direct link to ecommerce" title="Direct link to ecommerce" translate="no">​</a></h5>
+<ul>
+<li class=""><strong>Bug Fix</strong>: Fixed a bug where <strong><code>EOS_Ecom_Transaction_CopyEntitlementByIndex</code></strong> was not populating the <strong><code>CatalogItemId</code></strong> of <strong><code>EOS_Ecom_Entitlement</code></strong> properly.</li>
+</ul>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="samples"><strong>Samples</strong><a href="#samples" class="hash-link" aria-label="Direct link to samples" title="Direct link to samples" translate="no">​</a></h5>
+<ul>
+<li class=""><strong>Bug Fix</strong>: <em>Leaderboards</em> – Fixed crash in Leaderboards sample when using a Leaderboard configured to never expire.</li>
+<li class=""><strong>Bug Fix</strong>: Resolved an Auth issue in the Login samples (iOS/Android).</li>
+</ul>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="session-based-matchmaking">Session Based Matchmaking<a href="#session-based-matchmaking" class="hash-link" aria-label="Direct link to Session Based Matchmaking" title="Direct link to Session Based Matchmaking" translate="no">​</a></h5>
+<ul>
+<li class="">Sessions that enforce sanctions can now be created. Sanctioned players may neither join nor register with a session that was created with sanctions enabled. See <a href="https://dev.epicgames.com/portal/en-US/eeldev/GameServices/SanctionsInterface" target="_blank" rel="noopener noreferrer" class="">Sanctions</a> for more information.</li>
+</ul>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="social-overlay"><strong>Social Overlay</strong><a href="#social-overlay" class="hash-link" aria-label="Direct link to social-overlay" title="Direct link to social-overlay" translate="no">​</a></h5>
+<ul>
+<li class=""><strong>Bug Fix</strong>:Fixed<!-- --> a very rare crash in the communication layer between the SDK and EOS Overlay</li>
+</ul>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="title-data-storage">Title Data Storage<a href="#title-data-storage" class="hash-link" aria-label="Direct link to Title Data Storage" title="Direct link to Title Data Storage" translate="no">​</a></h5>
+<ul>
+<li class="">Logging has been improved for many error cases</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="programming-upgrade-notes"><strong>PROGRAMMING UPGRADE NOTES</strong><a href="#programming-upgrade-notes" class="hash-link" aria-label="Direct link to programming-upgrade-notes" title="Direct link to programming-upgrade-notes" translate="no">​</a></h3>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="anticheat-1"><strong>AntiCheat</strong><a href="#anticheat-1" class="hash-link" aria-label="Direct link to anticheat-1" title="Direct link to anticheat-1" translate="no">​</a></h5>
+<ul>
+<li class="">Added log entries for cases where the encryption/decryption fails. Error logging already existed for invalid arguments.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="console-specific">Console Specific<a href="#console-specific" class="hash-link" aria-label="Direct link to Console Specific" title="Direct link to Console Specific" translate="no">​</a></h4>
+<h6 class="anchor anchorTargetStickyNavbar_Vzrq" id="nintendo-switch"><strong>Nintendo Switch</strong><a href="#nintendo-switch" class="hash-link" aria-label="Direct link to nintendo-switch" title="Direct link to nintendo-switch" translate="no">​</a></h6>
+<ul>
+<li class=""><strong>New</strong>: Updated the Nintendo Switch Nintendo SDK version to 13.3.0 from 11.4.3.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="known-issues">KNOWN ISSUES<a href="#known-issues" class="hash-link" aria-label="Direct link to KNOWN ISSUES" title="Direct link to KNOWN ISSUES" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="anticheat-2"><strong>AntiCheat</strong><a href="#anticheat-2" class="hash-link" aria-label="Direct link to anticheat-2" title="Direct link to anticheat-2" translate="no">​</a></h5>
+<ul>
+<li class="">When the anti-cheat bootstrapper is provided with a custom icon it will sometimes appear blurry.<!-- -->
+<ul>
+<li class="">This will be resolved with the next release</li>
+</ul>
+</li>
+</ul></div></article><nav class="pagination-nav docusaurus-mt-lg" aria-label="Blog post page navigation"><a class="pagination-nav__link pagination-nav__link--prev" href="/changelog/1-9-1-7"><div class="pagination-nav__sublabel">Newer post</div><div class="pagination-nav__label">EOSCore 1.9.1.7</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/changelog/1-9-1-4"><div class="pagination-nav__sublabel">Older post</div><div class="pagination-nav__label">EOSCore 1.9.1.4</div></a></nav></main><div class="col col--2"><div class="tableOfContents_bqdL thin-scrollbar"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#general" class="table-of-contents__link toc-highlight"><strong>GENERAL</strong></a></li><li><a href="#version-1142" class="table-of-contents__link toc-highlight"><strong>Version 1.14.2</strong></a><ul><li><a href="#release-notes" class="table-of-contents__link toc-highlight"><strong>RELEASE NOTES</strong></a></li><li><a href="#programming-upgrade-notes" class="table-of-contents__link toc-highlight"><strong>PROGRAMMING UPGRADE NOTES</strong></a></li></ul></li></ul></div></div></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">eelDev</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://eeldev.com" target="_blank" rel="noopener noreferrer" class="footer__link-item">Website<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.fab.com/listings/8e78818d-4662-4c6d-8ab2-6e22b9d3595e" target="_blank" rel="noopener noreferrer" class="footer__link-item">EOSCore on Fab<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Community</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://discord.gg/3Yu7pEy" target="_blank" rel="noopener noreferrer" class="footer__link-item">Discord<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.youtube.com/channel/UC6Rhr_F5BxwfTtcADVPUNYA" target="_blank" rel="noopener noreferrer" class="footer__link-item">YouTube<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://twitter.com/dryeeldev" target="_blank" rel="noopener noreferrer" class="footer__link-item">Twitter<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 eelDev AB</div></div></div></footer></div>
+</body>
+</html>
