@@ -78,6 +78,7 @@ See [Easy Anti-Cheat Integration](./multiplayer/easy-anti-cheat.md).
 | **Enable Anti-Cheat Integration** | `bEnableAntiCheatIntegration` | `false` | Runs Easy Anti-Cheat over the game connection. The server registers each client, relays the EAC messages and kicks clients that fail. Needs an EAC protected client build |
 | **Anti-Cheat Registration Timeout Seconds** | `AntiCheatRegistrationTimeoutSeconds` | `60` | Seconds a connected client has to start its EAC session and register before the server kicks it. `10` to `120` |
 | **Kick Clients Without Anti-Cheat** | `bKickClientsWithoutAntiCheat` | `true` | Kicks clients that do not register in time, or whose Product User Id does not match their connection |
+| **Use Peer To Peer Anti-Cheat On Listen Server** | `bUsePeerToPeerAntiCheatOnListenServer` | `true` | Protects the host of a listen server with peer-to-peer EAC. Off keeps client-server mode, where the host is not protected |
 | **Anti-Cheat Server Name** | `AntiCheatServerName` | Empty | Server name reported to EAC. Empty uses the project name |
 
 ## Voice Chat and Party

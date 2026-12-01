@@ -1,7 +1,7 @@
 # Easy Anti-Cheat Integration
 
 :::warning
-Requires EOSCore 2.2.0 and later.
+Requires EOSCore 2.2.0 and later. Listen server protection requires EOSCore 2.2.1 and later.
 :::
 
 With **Enable Anti-Cheat Integration**, EOSCore runs Easy Anti-Cheat (EAC) over the normal game connection. You don't need to call the Anti-Cheat nodes yourself: the server registers every client, the EAC messages are sent over reliable RPCs, and clients that EAC removes or that never register are kicked.
@@ -10,7 +10,7 @@ To build the protection yourself with the Anti-Cheat nodes instead, see [Anti-Ch
 
 ## Requirements
 - A client build protected with EAC and started through the EAC bootstrapper. Without it the client cannot start an EAC session, see the [EOS Anti-Cheat documentation](https://dev.epicgames.com/docs/game-services/anti-cheat).
-- The client is logged in with a Product User ID (Connect login) **before** it connects to the server. The client starts its EAC session when its player controller begins play, and does not try again later.
+- The client is logged in with a Product User ID (Connect login) **before** it connects to the server. The server tells the client to start its EAC session as soon as the player controller has replicated, and does not try again later.
 - The server uses the EOSCore Online Subsystem with an EOS configuration, so the Anti-Cheat Server interface is available.
 - The player's UniqueNetId on the server is an EOSCore id. The server compares it with the Product User ID the client reports.
 
@@ -24,11 +24,12 @@ Turn the integration on in **Project Settings > Game > EOSCore Plugin > Anti-Che
 | **Enable Anti-Cheat Integration** | Off | Turns the integration on |
 | **Anti-Cheat Registration Timeout Seconds** | `60` | Seconds a connected client has to start its EAC session and register. `10` to `120`. Also passed to EAC as the register timeout |
 | **Kick Clients Without Anti-Cheat** | On | Kicks clients that have not registered when the timeout ends, and clients whose Product User ID does not match their connection. Turn it off to only log these clients |
+| **Use Peer To Peer Anti-Cheat On Listen Server** | On | Protects the host of a listen server too, see [Listen servers](#listen-servers). Turn it off to run listen servers in client-server mode, where the host is not protected |
 | **Anti-Cheat Server Name** | Empty | Server name reported to EAC. Empty uses the project name |
 
 ## How it works
 1. When a remote player logs in (**PostLogin**), the server adds a **EOSCore Anti Cheat Component** (`UEOSCoreAntiCheatComponent`) to the player controller, unless the player controller already has one. The component replicates to the owning client.
-2. On the client, the component starts the EAC client session (`EOS_AntiCheatClient_BeginSession` in client-server mode) for the local player and sends its Product User ID and platform to the server.
+2. The server tells the client which mode to use (`ClientBeginAntiCheat`). The client then starts the EAC client session (`EOS_AntiCheatClient_BeginSession`) for the local player and sends its Product User ID and platform to the server.
 3. The server checks that the Product User ID matches the player's UniqueNetId. It starts the EAC server session for the first client (`EOS_AntiCheatServer_BeginSession`) and registers the client as a protected client (`EOS_AntiCheatServer_RegisterClient`).
 4. EAC messages between client and server are relayed over reliable RPCs.
 5. When EAC asks the server to remove a player, the server calls **On Client Removed** and kicks the player with the reason `Easy Anti-Cheat: <details>`.
@@ -36,9 +37,20 @@ Turn the integration on in **Project Settings > Game > EOSCore Plugin > Anti-Che
 
 If the client has not registered when **Anti-Cheat Registration Timeout Seconds** ends, the server kicks it with `Easy Anti-Cheat registration timed out` (when **Kick Clients Without Anti-Cheat** is on).
 
-:::warning Listen servers
-The host of a listen server is not protected. The host plays on the server itself, so it is not registered with EAC as a client. The remote clients are protected. Use a dedicated server for full protection.
+## Listen servers
+:::info
+Requires EOSCore 2.2.1 and later. The client and the server must run the same EOSCore version.
 :::
+
+With **Use Peer To Peer Anti-Cheat On Listen Server** (on by default), the host of a listen server is protected too. The host and its clients run EAC in peer-to-peer mode and register each other as peers, so the host and every client protect each other. The server tells each client to use peer-to-peer mode and which player is the host.
+
+- A client that EAC removes is kicked, as on a dedicated server.
+- When EAC removes the host, the clients get **On Host Removed** and return to the main menu.
+- When EAC reports that the local player cannot play online, **On Local Player Removed** is called on that player.
+
+Dedicated servers still use client-server mode, and are the only way to get a server that a player cannot tamper with.
+
+If you turn the setting off, the host of a listen server is not protected and only the remote clients are.
 
 ## Blueprint events
 
@@ -64,10 +76,13 @@ Bind it in your **GameMode**, for example to log the player or report a sanction
 
 ![On Client Removed](../../../static/img/eac_client_removed.png)
 
+### On Host Removed and On Local Player Removed
+The **EOSCore Anti Cheat Subsystem** also has **On Host Removed**, called on a client when EAC removes the host of a listen server, and **On Local Player Removed**, called when EAC reports that the local player cannot play online. By default the client returns to the main menu after **On Host Removed**; bind the event to show the reason first.
+
 **On Client Removed** is not called for players kicked because of the registration timeout or a Product User ID mismatch. Those are logged as `EOSCore AntiCheat: removing player`.
 
 ## Limits
-- Only client-server mode. Peer-to-peer mode needs the Anti-Cheat nodes, see [Anti-Cheat](../interfaces/anti-cheat.md#peer-to-peer-mode).
+- Client-server mode on dedicated servers, and peer-to-peer mode on listen servers. Other peer-to-peer games need the Anti-Cheat nodes, see [Anti-Cheat](../interfaces/anti-cheat.md#peer-to-peer-mode).
 - The server session starts with gameplay data off.
 - One protected local player per client. The client session uses the local player that owns the player controller.
 - Clients are registered without a required system config. Use the Anti-Cheat nodes if you need **Required System Config**.
