@@ -4,10 +4,50 @@
         <title>EOSCore Changelog</title>
         <link>https://eoscore.eeldev.com/changelog</link>
         <description>Release notes for EOSCore</description>
-        <lastBuildDate>Sat, 21 Nov 2026 22:09:21 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 01 Dec 2026 22:55:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[EOSCore 2.2.1]]></title>
+            <link>https://eoscore.eeldev.com/changelog/2-2-1</link>
+            <guid>https://eoscore.eeldev.com/changelog/2-2-1</guid>
+            <pubDate>Tue, 01 Dec 2026 22:55:00 GMT</pubDate>
+            <description><![CDATA[GENERAL]]></description>
+            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="general">GENERAL<a href="https://eoscore.eeldev.com/changelog/2-2-1#general" class="hash-link" aria-label="Direct link to GENERAL" title="Direct link to GENERAL" translate="no">​</a></h2>
+<ul>
+<li class="">Removed seven <code>EOSResult</code> values that the SDK never returns, to make room for future result codes. Blueprints that used them are redirected to <code>EOS_UnexpectedError</code></li>
+<li class="">Unknown SDK result codes are now reported as <code>EOS_UnexpectedError</code> and logged once as a warning</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="online-subsystem">ONLINE SUBSYSTEM<a href="https://eoscore.eeldev.com/changelog/2-2-1#online-subsystem" class="hash-link" aria-label="Direct link to ONLINE SUBSYSTEM" title="Direct link to ONLINE SUBSYSTEM" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>External UI</strong><br>
+<code>ShowProfileUI</code> opens the player's profile in the Epic overlay, and <code>ShowInviteUI</code> opens the overlay friends list</li>
+<li class=""><strong>Stats</strong><br>
+<code>QueryStats</code> without stat names returns all of the player's stats</li>
+<li class=""><strong>Identity</strong><br>
+<code>RevokeAuthToken</code> deletes the stored Persistent Auth token</li>
+<li class=""><strong>Store</strong><br>
+<code>Checkout</code> without a receipt (UE 5.1+) is supported, and <code>QueryCategories</code> now succeeds</li>
+<li class=""><strong>Matchmaking</strong><br>
+<code>StartMatchmaking</code> joins the first session with a free slot, or creates a new one if none is found. <code>CancelMatchmaking</code> cancels the search</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="party">PARTY<a href="https://eoscore.eeldev.com/changelog/2-2-1#party" class="hash-link" aria-label="Direct link to PARTY" title="Direct link to PARTY" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Request to join (UE 5.0+)</strong><br>
+<!-- -->Players can ask to join a party. The party leader can approve or reject the request, and an approved player joins automatically</li>
+<li class=""><strong>Advertised party</strong><br>
+<code>GetAdvertisedParty</code> finds a friend's party through their presence</li>
+<li class=""><strong>Command line invite</strong><br>
+<!-- -->Join a party at startup with <code>-EOSCorePartyJoin=&lt;token&gt;</code></li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="easy-anti-cheat">EASY ANTI-CHEAT<a href="https://eoscore.eeldev.com/changelog/2-2-1#easy-anti-cheat" class="hash-link" aria-label="Direct link to EASY ANTI-CHEAT" title="Direct link to EASY ANTI-CHEAT" translate="no">​</a></h2>
+<ul>
+<li class="">Listen server hosts are now protected too. With <strong>Use Peer To Peer Anti-Cheat On Listen Server</strong> (on by default), the host and its clients run EAC in peer-to-peer mode. Dedicated servers work as before</li>
+<li class="">New events <code>OnHostRemoved</code> and <code>OnLocalPlayerRemoved</code> on the Anti-Cheat subsystem</li>
+<li class="">Clients and servers must run the same EOSCore version</li>
+</ul>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[EOSCore 2.2.0]]></title>
             <link>https://eoscore.eeldev.com/changelog/2-2-0</link>
@@ -351,17 +391,6 @@
             <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="general"><strong>GENERAL</strong><a href="https://eoscore.eeldev.com/changelog/1-9-7-3#general" class="hash-link" aria-label="Direct link to general" title="Direct link to general" translate="no">​</a></h2>
 <ul>
 <li class="">Fixed packaging issues in Unreal Engine 5.6</li>
-</ul>]]></content:encoded>
-        </item>
-        <item>
-            <title><![CDATA[EOSCore 1.9.7.2]]></title>
-            <link>https://eoscore.eeldev.com/changelog/1-9-7-2</link>
-            <guid>https://eoscore.eeldev.com/changelog/1-9-7-2</guid>
-            <pubDate>Mon, 09 Jun 2025 09:39:48 GMT</pubDate>
-            <description><![CDATA[ECOM]]></description>
-            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ecom"><strong>ECOM</strong><a href="https://eoscore.eeldev.com/changelog/1-9-7-2#ecom" class="hash-link" aria-label="Direct link to ecom" title="Direct link to ecom" translate="no">​</a></h2>
-<ul>
-<li class="">Fixed the OverrideCatalogNamespace string not being copied correctly in the EOSEcomQueryEntitlements function</li>
 </ul>]]></content:encoded>
         </item>
     </channel>

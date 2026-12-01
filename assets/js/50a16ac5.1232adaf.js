@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkwebsite=self.webpackChunkwebsite||[]).push([[9581],{10332:e=>{e.exports=JSON.parse('{"metadata":{"permalink":"/changelog/page/6","page":6,"postsPerPage":10,"totalPages":15,"totalCount":141,"previousPage":"/changelog/page/5","nextPage":"/changelog/page/7","blogDescription":"Release notes for EOSCore","blogTitle":"EOSCore Changelog"}}')}}]);
