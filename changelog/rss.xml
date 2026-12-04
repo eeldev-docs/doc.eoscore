@@ -4,10 +4,39 @@
         <title>EOSCore Changelog</title>
         <link>https://eoscore.eeldev.com/changelog</link>
         <description>Release notes for EOSCore</description>
-        <lastBuildDate>Tue, 01 Dec 2026 22:55:00 GMT</lastBuildDate>
+        <lastBuildDate>Wed, 02 Dec 2026 18:30:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[EOSCore 2.3.0]]></title>
+            <link>https://eoscore.eeldev.com/changelog/2-3-0</link>
+            <guid>https://eoscore.eeldev.com/changelog/2-3-0</guid>
+            <pubDate>Wed, 02 Dec 2026 18:30:00 GMT</pubDate>
+            <description><![CDATA[ONLINE SERVICES (OSSV2)]]></description>
+            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="online-services-ossv2">ONLINE SERVICES (OSSV2)<a href="https://eoscore.eeldev.com/changelog/2-3-0#online-services-ossv2" class="hash-link" aria-label="Direct link to ONLINE SERVICES (OSSV2)" title="Direct link to ONLINE SERVICES (OSSV2)" translate="no">​</a></h2>
+<ul>
+<li class="">New module <strong>OnlineServicesEOSCore</strong> that implements the engine's Online Services (OSSv2) interfaces on top of EOS. It is built on UE 5.7 and later. See the Online Services (OSSv2) page under Multiplayer</li>
+<li class=""><strong>Auth</strong><br>
+<!-- -->Epic account logins (account portal, persistent auth, exchange code, developer tool, refresh token), external logins and device id logins, logout, auth refresh and <code>QueryExternalAuthToken</code></li>
+<li class=""><strong>Presence</strong><br>
+<!-- -->Query, cached presence, update and partial update</li>
+<li class=""><strong>Lobbies</strong><br>
+<!-- -->Create, find, join, leave, invite, kick, promote, join policy, lobby and member attributes, and all lobby events</li>
+<li class=""><strong>Sessions</strong><br>
+<!-- -->Create, update, leave, find, join and invites, and all session events</li>
+<li class=""><strong>Blueprint nodes for Auth</strong><br>
+<code>Online Services Login</code>, <code>Online Services Logout</code>, <code>Get Online Login Status</code>, <code>Get Online Local Account Id</code> and helpers that convert the account to a Product User Id or Epic Account Id</li>
+<li class=""><code>GetResolvedConnectString</code> returns the P2P address of the host for lobbies and sessions</li>
+<li class="">Registered as <code>EOnlineServices::Epic</code> with priority 10. Settings are in the <code>[OnlineServices.EOSCore]</code> sections of <code>DefaultEngine.ini</code></li>
+<li class="">Not supported yet: matchmaking, LAN sessions, account linking and the other OSSv2 interfaces</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="online-subsystem">ONLINE SUBSYSTEM<a href="https://eoscore.eeldev.com/changelog/2-3-0#online-subsystem" class="hash-link" aria-label="Direct link to ONLINE SUBSYSTEM" title="Direct link to ONLINE SUBSYSTEM" translate="no">​</a></h2>
+<ul>
+<li class="">Fixed a crash in <code>CreateSession</code> after another EOSCore Online Subsystem instance, for example a PIE instance, was destroyed. The shared <code>EOSCORE</code> socket subsystem now stays registered while any instance is alive</li>
+<li class="">The EOSCore socket subsystem finds the local Product User Id when the player logged in through Connect without the Online Subsystem identity interface</li>
+</ul>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[EOSCore 2.2.1]]></title>
             <link>https://eoscore.eeldev.com/changelog/2-2-1</link>
@@ -380,17 +409,6 @@
             <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="general"><strong>GENERAL</strong><a href="https://eoscore.eeldev.com/changelog/1-9-7-4#general" class="hash-link" aria-label="Direct link to general" title="Direct link to general" translate="no">​</a></h2>
 <ul>
 <li class="">Fixed a packaging issue on IOS devices using UE 5.6</li>
-</ul>]]></content:encoded>
-        </item>
-        <item>
-            <title><![CDATA[EOSCore 1.9.7.3]]></title>
-            <link>https://eoscore.eeldev.com/changelog/1-9-7-3</link>
-            <guid>https://eoscore.eeldev.com/changelog/1-9-7-3</guid>
-            <pubDate>Mon, 16 Jun 2025 20:16:01 GMT</pubDate>
-            <description><![CDATA[GENERAL]]></description>
-            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="general"><strong>GENERAL</strong><a href="https://eoscore.eeldev.com/changelog/1-9-7-3#general" class="hash-link" aria-label="Direct link to general" title="Direct link to general" translate="no">​</a></h2>
-<ul>
-<li class="">Fixed packaging issues in Unreal Engine 5.6</li>
 </ul>]]></content:encoded>
         </item>
     </channel>
