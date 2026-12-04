@@ -143,3 +143,4 @@ bEnabled=true
 | `[OnlineSubsystem]` | `DefaultPlatformService=EOSCore` | Makes EOSCore the default Online Subsystem, see [Configuring Online Subsystem](./getting_started/configuring_subsystem.md) |
 | `[EOSSDK]` | `bHasProjectBinary=true` | Makes the engine's EOS modules use the EOS SDK binary that ships with EOSCore |
 | `[Voice]` | `bEnabled=true` | Needed for [Voice Chat (OSS)](./multiplayer/voice-chat/voice-chat_oss.md) |
+| `[OnlineServices.EOSCore]` | `bEnabled`, `ServicesEnumEntry`, `RegistryPriority` | Settings of the EOSCore Online Services (OSSv2), see [Online Services (OSSv2)](./multiplayer/online-services.md#configuration) |

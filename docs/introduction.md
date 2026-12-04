@@ -5,7 +5,7 @@ slug: /
 
 # Introduction
 
-**EOSCore** brings [Epic Online Services](https://dev.epicgames.com/docs) (EOS) to Unreal Engine. It exposes the EOS SDK as Blueprint functions and async nodes, and adds an Online Subsystem (`EOSCore`) with a NetDriver for EOS P2P, so you can build online and multiplayer games without C++.
+**EOSCore** brings [Epic Online Services](https://dev.epicgames.com/docs) (EOS) to Unreal Engine. It exposes the EOS SDK as Blueprint functions and async nodes, and adds an Online Subsystem (`EOSCore`) with a NetDriver for EOS P2P, so you can build online and multiplayer games without C++. For C++ projects on UE 5.7 and later it also provides [Online Services (OSSv2)](./docfiles/multiplayer/online-services.md) for Auth, Presence, Lobbies and Sessions.
 
 ## Getting Started
 1. [Install the plugin](./docfiles/getting_started/installing_plugin.md) and disable the engine's own EOS plugins
