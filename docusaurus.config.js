@@ -88,6 +88,9 @@ const config = {
             description: 'Release notes for EOSCore',
           },
         },
+        googleTagManager: {
+          containerId: 'GTM-KF4QKKNX',
+        },
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
         },
