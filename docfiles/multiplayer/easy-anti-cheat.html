@@ -14,7 +14,7 @@
 
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/assets/css/styles.67bf3055.css">
-<script src="/assets/js/runtime~main.f04ee726.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.fe6f1857.js" defer="defer"></script>
 <script src="/assets/js/main.9ef24b02.js" defer="defer"></script>
 </head>
 <body>
@@ -97,6 +97,8 @@
 <li class="">Connect the event&#x27;s execution pin to <strong>Print String</strong> and <strong>Reason Details</strong> to <strong>In String</strong>. During development, the reason appears in the Output Log even after EOSCore returns the client to the main menu. To display it on the next screen, store the reason on your Game Instance in this callback.</li>
 </ol>
 <p><img decoding="async" loading="lazy" alt="The local PlayerController binds On Host Removed and prints Reason Details when the event fires." src="/assets/images/eac_host_removed-9d9710fcb916a69e2f55f0ace08ae9c8.png" width="1400" height="709" class="img_ev3q"></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="tell-the-local-player-why-they-cannot-play-online">Tell the local player why they cannot play online<a href="#tell-the-local-player-why-they-cannot-play-online" class="hash-link" aria-label="Direct link to Tell the local player why they cannot play online" title="Direct link to Tell the local player why they cannot play online" translate="no">​</a></h4>
+<p>Bind <strong>On Local Player Removed</strong> the same way as <strong>On Host Removed</strong> above, with <strong>Bind Event to On Local Player Removed</strong> on the subsystem. The event has the same <strong>Reason Code</strong> and <strong>Reason Details</strong> parameters. It is called in peer-to-peer mode, so on listen servers. EOSCore only logs it and does not leave the game, so show <strong>Reason Details</strong> to the player and leave the session yourself.</p>
 <p><strong>On Client Removed</strong> is not called for players kicked because of the registration timeout or a Product User ID mismatch. Those are logged as <code>EOSCore AntiCheat: removing player</code>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="limits">Limits<a href="#limits" class="hash-link" aria-label="Direct link to Limits" title="Direct link to Limits" translate="no">​</a></h2>
 <ul>
