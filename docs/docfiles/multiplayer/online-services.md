@@ -160,6 +160,32 @@ Call one of the following login events from your local PlayerController, for exa
 
 The nodes use the default Online Services instance. In a PIE session with several clients, all clients share it, so log in with one client at a time or test with standalone processes.
 
+### Show the local player's login status
+
+Call `ShowLoginStatus` when the account menu opens or after a login or logout completes.
+
+1. Connect the event to a **Branch** and use **Is Online Services Available** as its condition. On **False**, print `Online Services unavailable`. Checking availability first matters because **Get Online Login Status** also returns `NotLoggedIn` when the Auth interface is unavailable.
+2. On **True**, connect **Get Online Login Status** for local user `0` to **Switch on EEOSCoreOnlineLoginStatus**. The graph prints a different message for each status. In a menu, use the same outputs to update the status label.
+
+| Status | Example menu message |
+|---|---|
+| `NotLoggedIn` | Sign in to play online |
+| `UsingLocalProfile` | Local profile only |
+| `LoggedInReducedFunctionality` | Online features limited |
+| `LoggedIn` | Signed in |
+
+![ShowLoginStatus checks service availability and prints a message for each of the four local login states.](../../../static/img/online_services_login_status.png)
+
+### Display the local player's Product User ID
+
+Call `ShowProductUserId` from a development menu to see which EOS Game Services user is active after a DevTool or device ID login.
+
+1. Feed the **Return Value** of **Get Online Local Account Id** for local user `0` into a **Branch**. On **False**, print `No local account`.
+2. On **True**, pass **Account Id** to **Get Online Product User Id**. Its output is the typed ID used by EOSCore Game Services nodes. To display it, connect it to **EOS Product User Id to String**.
+3. Compare the conversion node's **Return Value** with `EOS_Success`. On success, pass its **String** output to **Print String**. On failure, print `Product User ID unavailable`.
+
+![ShowProductUserId looks up the local account and prints the Product User ID after a successful conversion to text.](../../../static/img/online_services_product_user_id.png)
+
 ## Presence
 `QueryPresence`, `BatchQueryPresence`, `GetCachedPresence`, `UpdatePresence`, `PartialUpdatePresence` and `OnPresenceUpdated`.
 
