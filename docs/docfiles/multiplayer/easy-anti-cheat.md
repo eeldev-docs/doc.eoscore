@@ -79,6 +79,15 @@ Bind it in your **GameMode**, for example to log the player or report a sanction
 ### On Host Removed and On Local Player Removed
 The **EOSCore Anti Cheat Subsystem** also has **On Host Removed**, called on a client when EAC removes the host of a listen server, and **On Local Player Removed**, called when EAC reports that the local player cannot play online. By default the client returns to the main menu after **On Host Removed**; bind the event to show the reason first.
 
+#### Log why the listen-server host was removed
+
+1. In your **PlayerController** Event Graph, connect **Event BeginPlay** to a **Branch** with **Is Local Controller** as its condition. This registers the listener on the local player's controller.
+2. On **True**, use **Get EOSCore Anti Cheat Subsystem** as the input to **Is Valid**. The subsystem exists when **Enable Anti-Cheat Integration** is enabled.
+3. Connect **Is Valid** to **Bind Event to On Host Removed** and use the same subsystem as **Target**. Drag from the red **Event** pin and add a custom event. Its parameters are **Reason Code** and **Reason Details**.
+4. Connect the event's execution pin to **Print String** and **Reason Details** to **In String**. During development, the reason appears in the Output Log even after EOSCore returns the client to the main menu. To display it on the next screen, store the reason on your Game Instance in this callback.
+
+![The local PlayerController binds On Host Removed and prints Reason Details when the event fires.](../../../static/img/eac_host_removed.png)
+
 **On Client Removed** is not called for players kicked because of the registration timeout or a Product User ID mismatch. Those are logged as `EOSCore AntiCheat: removing player`.
 
 ## Limits

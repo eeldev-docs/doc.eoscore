@@ -105,7 +105,7 @@ Auth->Login(MoveTemp(Params)).OnComplete([](const UE::Online::TOnlineResult<UE::
 - Not supported: creating or linking accounts, verified auth tickets and sessions.
 
 ## Blueprint nodes
-The nodes are in the category **EOSCore | Online Services | Auth**. They log in through the Online Services, so the account is registered there and can be used from C++ code that calls `UE::Online::GetServices()`. The existing `EOS_Auth_Login` and `EOS_Connect_Login` nodes call the EOS SDK directly and do not register the account in the Online Services.
+Find the authentication nodes under **EOSCore | Online Services | Auth** and **Is Online Services Available** under **EOSCore | Online Services**. They log in through the Online Services, so the account is registered there and can be used from C++ code that calls `UE::Online::GetServices()`. The existing `EOS_Auth_Login` and `EOS_Connect_Login` nodes call the EOS SDK directly and do not register the account in the Online Services.
 
 On engines older than 5.7 the nodes still exist, but `Online Services Login` and `Online Services Logout` always fire **On Failure** with the error code `not_implemented`.
 
@@ -132,12 +132,31 @@ On engines older than 5.7 the nodes still exist, but `Online Services Login` and
 
 Both nodes return a **Result** with `Account Id`, `Product User Id`, `Epic Account Id`, `Error Code` and `Error Message`. The `Epic Account Id` is empty for `ExternalAuth` logins without an Epic account.
 
-Example with the Developer Authentication Tool:
+Call one of the following login events from your local PlayerController, for example when the player presses a sign-in button. Both examples use local player `0`. To try the other method, sign out first. Calling **Online Services Login** again for a signed-in player returns the existing account.
 
-1. Add `Online Services Login` to Begin Play of your Game Instance or Player Controller.
-2. Break **Login Params**: `Login Type` = `Developer`, `Id` = `localhost:6300`, `Token` = the credential name in the DevAuthTool.
-3. From **On Success**, store `Result → Account Id` and use `Result → Product User Id` with the other EOSCore nodes.
-4. From **On Failure**, print `Result → Error Message`.
+### Sign in with the Developer Authentication Tool
+
+1. Start the Developer Authentication Tool on `localhost:6300` and sign in to a test account. Name the credential `Player1`, or use your own host and credential name in the graph.
+2. In a `SignInWithDevTool` custom event, connect **Make EOSCore Online Login Params** to the **Params** input of **Online Services Login**. Set **Login Type** to `Developer`, **Id** to `localhost:6300`, and **Token** to `Player1`.
+3. Connect **Result** to **Break EOSCore Online Auth Result**. From **On Success**, set a Blueprint variable named `SignedInAccount` (type **EOSCore Online Account Id**) from **Account Id**. From **On Failure**, connect **Error Message** to **Print String**.
+
+![DevTool login stores the account ID on success and prints the error message on failure.](../../../static/img/online_services_devtool_login.png)
+
+### Sign in with a device ID
+
+1. In a `SignInWithDeviceId` custom event, connect **Make EOSCore Online Login Params** to **Online Services Login**. Set **Login Type** to `ExternalAuth`, **External Token Type** to `DeviceIdAccessToken`, and **Id** to the player's display name, such as `Player`. Leave **Token** empty so EOSCore can create or reuse the device ID.
+2. On success, store **Account Id** as in the DevTool example. **Product User Id** identifies the player for EOS Game Services. With the default Connect-only configuration, **Epic Account Id** is empty. On failure, print **Error Message**.
+
+![Device ID login uses External Auth, stores the account ID on success and prints the error message on failure.](../../../static/img/online_services_device_id_login.png)
+
+### Sign out the local player
+
+1. In a `SignOutLocalPlayer` custom event, add **Get Online Local Account Id** with **Local User Num** set to `0`. Feed its boolean **Return Value** into a **Branch**. The **False** path prints `No local account`.
+2. On **True**, pass **Account Id** from the lookup into **Online Services Logout**. Leave **Destroy Auth** unchecked for a normal sign-out. Enable it when the player also wants to remove stored Epic persistent-auth credentials.
+3. From **On Success**, print `Signed out`. The graph stores **Result** → **Account Id** in `SignedInAccount`. This is the ID of the account that just signed out. To check whether the player is currently signed in, call **Get Online Login Status** for the same local user.
+4. From **On Failure**, pass **Error Message** from **Break EOSCore Online Auth Result** to **Print String**.
+
+![Logout checks for a local account, prints Signed out on success, and displays the error message on failure.](../../../static/img/online_services_logout.png)
 
 The nodes use the default Online Services instance. In a PIE session with several clients, all clients share it, so log in with one client at a time or test with standalone processes.
 

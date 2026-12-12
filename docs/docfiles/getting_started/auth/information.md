@@ -8,11 +8,11 @@ sidebar_position: 1
 The EOS SDK requires you to always login before calling **ANY EOS** functionality, the SDK is not going to log you in automatically.
 :::
 
-## Read Me
-- There are essentially **two methods** for authenticating with the EOSCore plugin, one is via the **Login** node that handles a lot of logic in the background (such as creating new users, etc) and the other method is by using the Async nodes.
+## Choose a login method
 
-### Which Login Method should I use? Login Node or Async Nodes?
-- Use the **Login node** if you can (see the list of supported authentication methods to the left)
+- For games using **Online Services (OSSv2)**, use **Online Services Login** to register the local account with OSSv2 Auth. See the [DevTool, device ID and logout Blueprint examples](../../multiplayer/online-services.md#sign-in-with-the-developer-authentication-tool).
+- For games using the **Online Subsystem (OSSv1)**, the **Login** node handles the sign-in flow, including creating a Connect user when needed. The authentication guides in this section show the supported methods.
+- Use the **EOS SDK async nodes** when your game controls the individual Auth or Connect calls. See [Async Nodes](#async-nodes) below.
 
 ### Epic Account? DeviceId? What should I use?
 - Use the **DeviceId** authentication method to begin with, it's simple and does not require any user registration or logging in and it supports most online features.
