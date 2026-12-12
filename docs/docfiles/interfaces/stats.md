@@ -55,3 +55,6 @@ Use **EOS_Stats_CopyStatByName** instead of the loop when you only need one stat
 
 ## Online Subsystem
 The `EOSCore` Online Subsystem also implements `IOnlineStats` (`UpdateStats`, `QueryStats`).
+
+- `QueryStats` without stat names returns every stat of the player (EOSCore 2.2.1 and later).
+- `ResetStats` is not supported. EOS can only reset stats through the Web API or the Developer Portal.

@@ -130,7 +130,7 @@ On engines older than 5.7 the nodes still exist, but `Online Services Login` and
 | `External Token Type` | Only for `ExternalAuth`, for example `SteamSessionTicket`, `OpenIdAccessToken` or `DeviceIdAccessToken` |
 | `Scopes` | Optional. Empty uses `BasicProfile`, `FriendsList` and `Presence` |
 
-Both nodes return a **Result** with `Account Id`, `Product User Id`, `Epic Account Id`, `Error Code` and `Error Message`. The `Epic Account Id` is empty for `ExternalAuth` logins without an Epic account.
+Both nodes return a **Result** with `Success`, `Account Id`, `Product User Id`, `Epic Account Id`, `Error Code` and `Error Message`. The `Epic Account Id` is empty for `ExternalAuth` logins without an Epic account.
 
 Call one of the following login events from your local PlayerController, for example when the player presses a sign-in button. Both examples use local player `0`. To try the other method, sign out first. Calling **Online Services Login** again for a signed-in player returns the existing account.
 
@@ -148,6 +148,19 @@ Call one of the following login events from your local PlayerController, for exa
 2. On success, store **Account Id** as in the DevTool example. **Product User Id** identifies the player for EOS Game Services. With the default Connect-only configuration, **Epic Account Id** is empty. On failure, print **Error Message**.
 
 ![Device ID login uses External Auth, stores the account ID on success and prints the error message on failure.](../../../static/img/online_services_device_id_login.png)
+
+### Sign in with an Epic account
+
+Use `Auto` in a packaged game. When the game is started from the Epic Games Launcher, it logs in with the exchange code from the command line. Otherwise it uses the stored Persistent Auth login and opens the Account Portal when there is none.
+
+1. In a `SignInWithEpicAccount` custom event, connect **Make EOSCore Online Login Params** to **Online Services Login**. Set **Login Type** to `Auto` and leave **Id** and **Token** empty.
+2. From **On Success**, break **Result** and store **Account Id** in `SignedInAccount`.
+3. Pass **Epic Account Id** to **EOS Epic Account Id to String**. Compare its **Return Value** with `EOS_Success` and print **String** on success, or `No Epic account` on failure.
+4. From **On Failure**, print **Error Message**.
+
+![Auto login stores the account ID and prints the Epic Account ID on success, or the error message on failure.](../../../static/img/online_services_epic_login.png)
+
+To sign out and forget the stored login, enable **Destroy Auth** on **Online Services Logout**. The next `Auto` login then opens the Account Portal again.
 
 ### Sign out the local player
 

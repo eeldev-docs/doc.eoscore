@@ -35,3 +35,9 @@ The overlay is only drawn in a Standalone or packaged game, not in Play In Edito
 3. **Is Visible** is true while the overlay is shown, and **Is Exclusive Input** is true while it takes all input. Pause your game input or open your pause menu while it is visible.
 
 See [Join Friends Game](../multiplayer/friends/join-friend-session.md) and [Join Friends Lobby](../multiplayer/friends/join-friend-lobby.md) for what happens when a player presses **Join** in the overlay.
+
+## Online Subsystem
+The `EOSCore` Online Subsystem implements these External UI functions with the overlay (EOSCore 2.2.1 and later):
+
+- `ShowProfileUI` opens the Epic overlay profile of a player (`EOS_UI_ShowNativeProfile`).
+- `ShowInviteUI` opens the overlay friends list, where the player can invite friends.

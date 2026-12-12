@@ -1,7 +1,7 @@
 # Parties
 
 :::warning
-Requires EOSCore 2.2.0 and later.
+Requires EOSCore 2.2.0 and later. Request to join, advertised parties and command line invites require EOSCore 2.2.1 and later.
 :::
 
 The Online Subsystem implements `IOnlinePartySystem` on top of **EOS Lobbies**. Use it to keep a group of friends together between matches, with invites, party data, presence and a voice room.
@@ -29,7 +29,8 @@ This is a C++ interface, get it with `GetPartyInterface()`. There are no Bluepri
 | Members | `GetPartyMembers`, `GetPartyMember`, `GetPartyMemberCount`, `IsMemberLeader`, `KickMember`, `PromoteMember` |
 | Invites | `SendInvitation`, `RejectInvitation`, `ClearInvitations`, `GetPendingInvites`, `GetPendingInvitedUsers`, `RestoreInvites` |
 | Data | `UpdatePartyData`, `UpdatePartyMemberData`, `GetPartyData`, `GetPartyMemberData` |
-| Join info | `MakeJoinInfo`, `MakeJoinInfoJson`, `MakeJoinInfoFromJson`, `MakeTokenFromJoinInfo`, `MakeJoinInfoFromToken`, `QueryPartyJoinability` |
+| Join info | `MakeJoinInfo`, `MakeJoinInfoJson`, `MakeJoinInfoFromJson`, `MakeTokenFromJoinInfo`, `MakeJoinInfoFromToken`, `QueryPartyJoinability`, `GetAdvertisedParty`, `ConsumePendingCommandLineInvite` |
+| Request to join | `RequestToJoinParty`, `GetPendingRequestsToJoin`, `ApproveJoinRequest`, `ClearRequestToJoinParty` |
 
 - **Invites** are EOS lobby invites. `RestoreInvites` downloads the pending invites with `EOS_Lobby_QueryInvites`. Accepting an invite or using **Join** in the EOS overlay joins the party, and leaves a party of the same type first.
 - **Party data and member data** are stored as lobby and lobby member attributes, one attribute per key, named `<Namespace>:<Key>`. Only the party leader can call `UpdatePartyData`. Each member updates its own member data.
@@ -45,6 +46,7 @@ This is a C++ interface, get it with `GetPartyInterface()`. There are no Bluepri
 | **OnPartyConfigChanged** | The party configuration changes |
 | **OnPartyDataReceived**, **OnPartyMemberDataReceived** | Party data or member data changes |
 | **OnPartyInviteReceivedEx**, **OnPartyInviteRemovedEx**, **OnPartyInvitesChanged** | An invite is received or removed |
+| **OnPartyRequestToJoinReceived**, **OnPartyRequestToJoinRemoved** | A player asks to join the party, or the request is approved, rejected or cleared (UE 5.0 and later) |
 
 ## Presence and voice
 - With **Enable Party Presence** (on by default), the party lobby is created and joined with presence, so friends see the party in EOS presence. With the [Steam Integrated Platform](../settings_reference.md#steam-integrated-platform) it is shown in Steam too. EOS allows only one lobby with presence: when another lobby already has presence, the party is created or joined without it.
@@ -87,11 +89,64 @@ void AMyPlayerController::CreatePartyAndInvite(FUniqueNetIdRef FriendId)
 
 On the friend's side, bind **OnPartyInviteReceivedEx** and call `JoinParty` with the invite, or let the player accept the invite in the EOS overlay.
 
-## Not supported
-EOS lobbies have no join requests and invites can't be cancelled. These functions do nothing, return an empty result or fail through their delegate:
+## Request to join
+:::info
+Requires EOSCore 2.2.1 and later, and UE 5.0 and later.
+:::
 
-- Join requests: `ApproveJoinRequest`, `GetPendingJoinRequests` and `RespondToQueryJoinability`.
-- Request to join: `RequestToJoinParty` fails, `GetPendingRequestsToJoin` returns an empty list and `ClearRequestToJoinParty` does nothing.
+A player who is not invited can ask the party leader to let them in. The request is sent with **EOS Custom Invites**, so Custom Invites must be enabled for your product.
+
+1. The player calls `RequestToJoinParty` with the party leader as the recipient.
+2. The leader gets **OnPartyRequestToJoinReceived**, and `GetPendingRequestsToJoin` lists the open requests.
+3. The leader accepts with `ApproveJoinRequest` (approved) or `SendInvitation`. EOSCore then sends a lobby invite, and the player joins the party automatically.
+4. `ApproveJoinRequest` with `bIsApproved` false, or `ClearRequestToJoinParty`, rejects the request. **OnPartyRequestToJoinRemoved** is called.
+
+`CanRequestAnInvite` is true on the join info of an EOSCore party.
+
+```cpp
+void AMyPlayerController::AskToJoin(FUniqueNetIdRef LeaderId)
+{
+	IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld(), TEXT("EOSCore"));
+	IOnlinePartyPtr Party = Subsystem ? Subsystem->GetPartyInterface() : nullptr;
+	FUniqueNetIdPtr LocalUserId = Subsystem ? Subsystem->GetIdentityInterface()->GetUniquePlayerId(0) : nullptr;
+	if (!Party.IsValid() || !LocalUserId.IsValid())
+	{
+		return;
+	}
+
+	Party->RequestToJoinParty(*LocalUserId, IOnlinePartySystem::GetPrimaryPartyTypeId(), FPartyInvitationRecipient(LeaderId), FOnRequestToJoinPartyComplete::CreateLambda([](const FUniqueNetId& LocalUserId, const FUniqueNetId& PartyLeaderId, const FDateTime& ExpiresAt, const ERequestToJoinPartyCompletionResult Result)
+	{
+	}));
+}
+
+void AMyPlayerController::BindJoinRequests()
+{
+	IOnlinePartyPtr Party = Online::GetSubsystem(GetWorld(), TEXT("EOSCore"))->GetPartyInterface();
+	Party->AddOnPartyRequestToJoinReceivedDelegate_Handle(FOnPartyRequestToJoinReceivedDelegate::CreateLambda([Party](const FUniqueNetId& LocalUserId, const FOnlinePartyId& PartyId, const FUniqueNetId& RequesterId, const IOnlinePartyRequestToJoinInfo& Request)
+	{
+		Party->ApproveJoinRequest(LocalUserId, PartyId, RequesterId, true);
+	}));
+}
+```
+
+## Advertised party
+:::info
+Requires EOSCore 2.2.1 and later.
+:::
+
+When a party has presence (**Enable Party Presence**), EOSCore writes the lobby id into the player's EOS presence, in the record `EOSCORE_PARTY_<PartyTypeId>`. `GetAdvertisedParty` reads it from the presence of a friend or a local user and returns join info for `JoinParty`. Both players need an Epic Account login, and the friend's presence must be queried first.
+
+## Command line invite
+:::info
+Requires EOSCore 2.2.1 and later.
+:::
+
+Start the game with `-EOSCorePartyJoin=<token>` to join a party at startup. The token comes from `MakeTokenFromJoinInfo`. `ConsumePendingCommandLineInvite` reads it once and returns the join info, call it after login and pass the result to `JoinParty`.
+
+## Not supported
+These functions do nothing, return an empty result or fail through their delegate:
+
+- `GetPendingJoinRequests` and `RespondToQueryJoinability`.
 - Join in progress (`JIPFromWithinParty`, `ApproveJIPRequest`) on engine versions that still have it.
-- `CancelInvitation`, `GetAdvertisedParty` and `ConsumePendingCommandLineInvite`.
+- `CancelInvitation`, because EOS lobby invites can't be withdrawn.
 - `RestoreParties` succeeds without restoring anything.

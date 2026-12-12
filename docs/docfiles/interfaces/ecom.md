@@ -56,3 +56,4 @@ The **CheckDLCOwnership** event checks if the player owns the catalog item in **
 - **Checkout** uses the EOS overlay, so it only works in a Standalone or packaged game started with the overlay enabled.
 - Grant items from the transaction or from a fresh **QueryEntitlements**, never from the client alone. For important items, verify an ownership or entitlement token on your server.
 - The `EOSCore` Online Subsystem Store/Purchase interface is only available when the game was started from the Epic Games Launcher (`-EpicPortal`).
+- In the Online Subsystem, the `Checkout` overload without a receipt (UE 5.1 and later) is supported, and `QueryCategories` succeeds with an empty list, since EOS has no store categories (EOSCore 2.2.1 and later).

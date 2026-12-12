@@ -88,6 +88,10 @@ The **EOSCore Anti Cheat Subsystem** also has **On Host Removed**, called on a c
 
 ![The local PlayerController binds On Host Removed and prints Reason Details when the event fires.](../../../static/img/eac_host_removed.png)
 
+#### Tell the local player why they cannot play online
+
+Bind **On Local Player Removed** the same way as **On Host Removed** above, with **Bind Event to On Local Player Removed** on the subsystem. The event has the same **Reason Code** and **Reason Details** parameters. It is called in peer-to-peer mode, so on listen servers. EOSCore only logs it and does not leave the game, so show **Reason Details** to the player and leave the session yourself.
+
 **On Client Removed** is not called for players kicked because of the registration timeout or a Product User ID mismatch. Those are logged as `EOSCore AntiCheat: removing player`.
 
 ## Limits

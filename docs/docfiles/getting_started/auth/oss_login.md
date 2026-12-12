@@ -54,6 +54,9 @@ For external credential types, **LoginData** is the token from the platform. Whe
 | `steamsessionticket` | Steam session ticket in `Token` |
 | `0\|9\|<token>` | OpenID access token in LoginData |
 
+## Removing the stored login
+`RevokeAuthToken` deletes the stored Persistent Auth token of an Epic account (`EOS_Auth_DeletePersistentAuth`, EOSCore 2.2.1 and later). Call it when the player signs out and wants the game to forget the login, so the next Persistent Auth login fails and the player signs in again.
+
 ## Several local players
 Every local user number keeps its own Epic Account Id and Product User Id. Two local players can log in at the same time, each with `Login(LocalUserNum, ...)`, and functions that take a local user number return that player's ids.
 
