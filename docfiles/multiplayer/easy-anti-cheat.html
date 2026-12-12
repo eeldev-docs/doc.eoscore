@@ -14,7 +14,7 @@
 
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/assets/css/styles.67bf3055.css">
-<script src="/assets/js/runtime~main.a460d315.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.95f1f16e.js" defer="defer"></script>
 <script src="/assets/js/main.9ef24b02.js" defer="defer"></script>
 </head>
 <body>
@@ -89,6 +89,14 @@
 <p><img decoding="async" loading="lazy" alt="On Client Removed" src="/assets/images/eac_client_removed-640da641631f6dcf94624e04e6024eac.png" width="2100" height="900" class="img_ev3q"></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="on-host-removed-and-on-local-player-removed">On Host Removed and On Local Player Removed<a href="#on-host-removed-and-on-local-player-removed" class="hash-link" aria-label="Direct link to On Host Removed and On Local Player Removed" title="Direct link to On Host Removed and On Local Player Removed" translate="no">​</a></h3>
 <p>The <strong>EOSCore Anti Cheat Subsystem</strong> also has <strong>On Host Removed</strong>, called on a client when EAC removes the host of a listen server, and <strong>On Local Player Removed</strong>, called when EAC reports that the local player cannot play online. By default the client returns to the main menu after <strong>On Host Removed</strong>; bind the event to show the reason first.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="log-why-the-listen-server-host-was-removed">Log why the listen-server host was removed<a href="#log-why-the-listen-server-host-was-removed" class="hash-link" aria-label="Direct link to Log why the listen-server host was removed" title="Direct link to Log why the listen-server host was removed" translate="no">​</a></h4>
+<ol>
+<li class="">In your <strong>PlayerController</strong> Event Graph, connect <strong>Event BeginPlay</strong> to a <strong>Branch</strong> with <strong>Is Local Controller</strong> as its condition. This registers the listener on the local player&#x27;s controller.</li>
+<li class="">On <strong>True</strong>, use <strong>Get EOSCore Anti Cheat Subsystem</strong> as the input to <strong>Is Valid</strong>. The subsystem exists when <strong>Enable Anti-Cheat Integration</strong> is enabled.</li>
+<li class="">Connect <strong>Is Valid</strong> to <strong>Bind Event to On Host Removed</strong> and use the same subsystem as <strong>Target</strong>. Drag from the red <strong>Event</strong> pin and add a custom event. Its parameters are <strong>Reason Code</strong> and <strong>Reason Details</strong>.</li>
+<li class="">Connect the event&#x27;s execution pin to <strong>Print String</strong> and <strong>Reason Details</strong> to <strong>In String</strong>. During development, the reason appears in the Output Log even after EOSCore returns the client to the main menu. To display it on the next screen, store the reason on your Game Instance in this callback.</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="The local PlayerController binds On Host Removed and prints Reason Details when the event fires." src="/assets/images/eac_host_removed-9d9710fcb916a69e2f55f0ace08ae9c8.png" width="1400" height="709" class="img_ev3q"></p>
 <p><strong>On Client Removed</strong> is not called for players kicked because of the registration timeout or a Product User ID mismatch. Those are logged as <code>EOSCore AntiCheat: removing player</code>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="limits">Limits<a href="#limits" class="hash-link" aria-label="Direct link to Limits" title="Direct link to Limits" translate="no">​</a></h2>
 <ul>
